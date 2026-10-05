@@ -2,6 +2,7 @@
 using System.Collections;
 using UnityEngine;
 using System.Runtime.CompilerServices;
+using UnityEditor.Build;
 using Object = UnityEngine.Object;
 
 
@@ -12,17 +13,17 @@ namespace CustomUtility
         #region Public Functions
         
         /// <summary>
-        /// Creates a message in the Unity console regarding <see cref="NullReferenceException"/> error with a variable / function.
-        /// For now to send the name of the variable, users have to either type the name of the variable / function.
+        /// Creates a message in the Unity console regarding <see cref="NullReferenceException"/> error with a variable / function / other.
+        /// For now to send the name of the variable, users have to type the name of the variable / function manually.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in future .NET SDKS. 
         /// </summary>
         /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. This parameter can be left null</param>
         public static void LogNullReferenceError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
@@ -30,17 +31,17 @@ namespace CustomUtility
         }
 
         /// <summary>
-        /// Creates a message in the Unity console regarding when a Singleton Object is destroyed.
+        /// Creates a message in the Unity console regarding the destruction of a Singleton class.
         /// For now to send the name of the variable, users have to type the name of the class.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in future .NET SDKS. 
         /// </summary>
-        /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="errorObjectName">Variable from where the error originated</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. Parameter can be left null</param>
         public static void LogSingletonError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
@@ -51,14 +52,15 @@ namespace CustomUtility
         /// Creates a message in the Unity console regarding a variable having a higher than expected value.
         /// For now to send the name of the variable, users have to type the name of the variable.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in future .NET SDKS.
+        /// This function is intended to be used on primitive datatypes such as int, float, long e.t.c 
         /// </summary>
-        /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="errorObjectName">Variable with the higher than expected value</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. Parameter can be left null</param>
         public static void LogPrimitiveHighValueError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
@@ -69,11 +71,12 @@ namespace CustomUtility
         /// Creates a message in the Unity console regarding a variable having a lower than expected value.
         /// For now to send the name of the variable, users have to type the name of the variable.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in future .NET SDKS.
+        /// This function is intended to be used on primitive datatypes such as int, float, long e.t.c 
         /// </summary>
-        /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="errorObjectName">Variable with the lower than expected value</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other</param>
@@ -87,14 +90,15 @@ namespace CustomUtility
         /// Creates a message in the Unity console regarding a variable having a strange value.
         /// For now to send the name of the variable, users have to type the name of the variable.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS.
+        /// This function is intended to be used on primitive datatypes such as int, float, long e.t.c  
         /// </summary>
-        /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
+        /// <param name="errorObjectName">Variable with the strange value</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
         /// this variable Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. Parameter can be left null</param>
         public static void LogPrimitiveOddValueError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
@@ -103,16 +107,16 @@ namespace CustomUtility
         
         /// <summary>
         /// Creates a message in the Unity console regarding <see cref="IndexOutOfRangeException"/> error with a collection.
-        /// For now to send the name of the variable, users have to either type the name of the collection.
+        /// For now to send the name of the variable, users have to type the name of the collection.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
-        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
+        /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in future .NET SDKS. 
         /// </summary>
-        /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="errorObjectName">Variable containing an empty collection</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. Parameter can be left null</param>
         public static void LogEmptyCollectionError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
@@ -121,23 +125,29 @@ namespace CustomUtility
 
         /// <summary>
         /// Creates a message in the Unity console regarding a general error with a variable / function / other.
-        /// For now to send the name of the variable, users have to either type the name of the variable / function.
+        /// For now to send the name of the variable, users have to type the name of the variable / function.
         /// Users can circumvent this by using the 'nameof()' function to send the string name of a variable, function,
         /// class or more. This is to be replaced with the attribute [CallerArgumentExpression] in the future .NET SDKS. 
         /// </summary>
         /// <param name="errorObjectName">Variable that has some sort of error</param>
-        /// <param name="parentObject">The UnityEngine.Object that contains
-        /// this variable Parameter can be left null</param>
+        /// <param name="parentObject">The GameObject / UnityEngine.Object that contains
+        /// this variable. Parameter can be left null</param>
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
-        /// if the user wants extra logging capability or other</param>
+        /// if the user wants extra logging capability or other. Parameter can be left null</param>
         public static void LogUnknownError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.UnknownError, parentObject, extraLoggingFunction);
         }
         
-
+        /// <summary>
+        /// Creates a message in the Unity console according to a specified format.
+        /// Useful when users when to log information according to some naming / writing convention.
+        /// </summary>
+        /// <param name="message">The string the user wants to log alongside extra formatting</param>
+        /// <param name="severity">How severe is the message?</param>
+        /// <param name="parentObject">From what GameObject / Unity.Object did this message originate from?</param>
         public static void LogRegularStringMessage(string message, ErrorSeverity severity = ErrorSeverity.None, Object parentObject = null)
         {
             LogStandardStringMessageSwitch(message, severity, parentObject);
@@ -148,14 +158,15 @@ namespace CustomUtility
         #region Private Functions
 
         /// <summary>
-        /// Prevents the game from being built as an exe
+        /// Prevents the game from being built
         /// </summary>
         /// <exception cref="BuildFailedException"></exception>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void ThrowStandardBuildError()
         {
-            return;
-            // throw new BuildFailedException("Can Not build game because of missing reference(s)");
+#if UNITY_EDITOR
+            throw new BuildFailedException("Can Not build game because of missing reference(s)");
+#endif
         }
 
         /// <summary>
@@ -168,6 +179,7 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogStandardStringMessageWeak(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
+#if UNITY_EDITOR
             switch (error)
             {
                 case ErrorSubject.Singleton:
@@ -195,8 +207,8 @@ namespace CustomUtility
                 default:
                     Debug.Log($"The origin of this error is unknown", parentObject);
                     break;
-                
             }
+#endif
         }
         
         /// <summary>
@@ -209,6 +221,8 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogWarningStandardStringMessage(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
+#if UNITY_EDITOR
+
             switch (error)
             {
                 case ErrorSubject.Singleton:
@@ -237,6 +251,7 @@ namespace CustomUtility
                     Debug.LogWarning($"The origin of this error is unknown. This error should be investigated", parentObject);
                     break;
             }
+#endif
         }
         
         /// <summary>
@@ -249,6 +264,7 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogErrorStandardStringMessage(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
+#if UNITY_EDITOR
             switch (error)
             {
                 case ErrorSubject.Singleton:
@@ -276,7 +292,8 @@ namespace CustomUtility
                 default:
                     Debug.LogError($"***The origin of this error is unknown. The cause of this error Must be investigated!***", parentObject);
                     break;
-            }        
+            }   
+#endif
         }
 
         /// <summary>
@@ -288,6 +305,7 @@ namespace CustomUtility
         /// <param name="parentObject">UnityEngine.Object where this error occured. Consider providing a reference to simplify debugging</param>
         private static void LogPivotalStringMessage(string errorObjectName, ErrorSubject error,
             Object parentObject = null)
+#if UNITY_EDITOR
         {
             switch (error)
             {
@@ -326,6 +344,7 @@ namespace CustomUtility
                                    $" this error Must be investigated!***", parentObject);
                     break;
             }
+#endif
         }
 
         /// <summary>
@@ -383,6 +402,7 @@ namespace CustomUtility
         /// <param name="parentObject">Where does this message come from? E.g. what GameObject. Can be left null</param>
         private static void LogStandardStringMessageSwitch(string message, ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null)
+#if UNITY_EDITOR
         {
             switch (severity)
             {
@@ -403,6 +423,7 @@ namespace CustomUtility
                     break;
             }
         }
+#endif
 
         #endregion
     }
