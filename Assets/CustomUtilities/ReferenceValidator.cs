@@ -9,7 +9,8 @@ namespace CustomUtility
     public static class ReferenceValidator
     {
         /// <summary>
-        /// Checks the given component if null and logs a standardized message in the Unity terminal
+        /// Checks the given component if null and logs a standardized message in the Unity terminal.
+        /// Can perform additional functionality if desired
         /// </summary>
         /// <param name="component">The component to check for null</param>
         /// <param name="gameObject">The gameObject that this component is attached to</param>
@@ -17,13 +18,18 @@ namespace CustomUtility
         /// <param name="severity">How severe should the null reference be</param>
         /// <param name="logResult">Should the function log the message in the terminal</param>
         /// <param name="preventPlay">Should the null reference prevent users from entering playmode</param>
+        /// <param name="extraFunctionality">Extra functionality if users want it. Useful for logging something more</param>
         /// <typeparam name="TComponent">The type of the component being checked for null</typeparam>
         public static void CheckComponentForNull<TComponent>(ref TComponent component, GameObject gameObject,
-            string componentName, ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TComponent : Component
+            string componentName, ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true,
+            bool preventPlay = false, Action extraFunctionality = null) where TComponent : Component
         {
             component ??= gameObject.GetComponent<TComponent>();
-            if (component == null && gameObject != null && logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
+            if (component != null) return;
+            if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
+            extraFunctionality?.Invoke();
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+
         }
         
         /// <summary>
@@ -52,17 +58,18 @@ namespace CustomUtility
         /// <param name="logResult">Should the function log the message in the terminal</param>
         /// <param name="preventPlay">Should the null reference prevent users from entering playmode</param>
         /// <typeparam name="TComponent">The type of the component being checked for null</typeparam>
-        public static void CheckComponentForNull<TComponent>(ref TComponent component, GameObject gameObject, out bool wasNull,
+        public static void CheckComponentForNull<TComponent>(ref TComponent component, out bool wasNull, GameObject gameObject = null,
             string componentName = nameof(Component), ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TComponent : Component
         {
-            component ??= gameObject.GetComponent<TComponent>();
-            if (component == null && gameObject != null)
+            component ??= gameObject?.GetComponent<TComponent>();
+            if (component == null)
             {
                 if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
+                if (preventPlay) ErrorHandling.ExitPlayModeProperly();
                 wasNull = true;
             }
             else wasNull = false;
-            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            
         }
         
         /// <summary>
@@ -75,12 +82,41 @@ namespace CustomUtility
         /// <param name="logResult">Should the function log the message in the terminal</param>
         /// <param name="preventPlay">Should the null reference prevent users from entering playmode</param>
         /// <typeparam name="TComponent">The type of the component being checked for null</typeparam>
-        public static void CheckComponentForNullChild<TComponent>(ref TComponent component, GameObject gameObject,
+        public static void CheckComponentForNullChild<TComponent>(ref TComponent component, [NotNull] GameObject gameObject,
             ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TComponent : Component
         {
             component ??= gameObject.GetComponentInChildren<TComponent>();
-            if (component == null && gameObject != null && logResult) Logging.LogNullReferenceError(nameof(component), severity, gameObject);
+            if (component != null) return;
+            if (logResult) Logging.LogNullReferenceError(nameof(component), severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+
+        }
+
+        /// <summary>
+        /// Checks if a System.Object is null and logs a standardized message in the Unity terminal.
+        /// Can perform extra functionality if the users desire
+        /// </summary>
+        /// <param name="object">System.Object to check for null</param>
+        /// <param name="gameObject">What gameObject is this reference part of</param>
+        /// <param name="objectName">Variable name of the Reference</param>
+        /// <param name="severity">How severe should a null reference be</param>
+        /// <param name="preventPlay">Should the function prevent play. This parameter wl</param>
+        /// <param name="extraFunctionality"></param>
+        public static void CheckObjectForNull(ref object @object, GameObject gameObject = null,
+            string objectName = nameof(System.Object), ErrorSeverity severity = ErrorSeverity.Error,
+            bool preventPlay = false, Action extraFunctionality = null)
+        {
+            if (@object != null) return;
+            Logging.LogNullReferenceError(objectName, severity, gameObject);
+            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            extraFunctionality?.Invoke();
+        }
+
+        public static void CheckObjectForNull(ref object @object, out bool @wasNull,
+            GameObject gameObject = null, string ObjectName = nameof(System.Object),
+            ErrorSeverity severity = ErrorSeverity.Error, bool preventPlay = true, Action extraFunctionality = null)
+        {
+            
         }
 
         /// <summary>
@@ -99,8 +135,11 @@ namespace CustomUtility
             bool preventPlay = false) where TComponent : Component
         {
             component ??= gameObject.GetComponentInChildren<TComponent>();
-            if (component == null && gameObject != null && logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
+            if (component != null) return;
+            if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
+            Logging.LogNullReferenceError(componentName, severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+
         }
 
         /// <summary>
@@ -114,8 +153,7 @@ namespace CustomUtility
         public static void CheckUnityObjectForNull<TObject>(ref TObject @object,
             ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TObject : Object
         {
-            if (@object == null && logResult) Logging.LogNullReferenceError(nameof(@object), severity);
-            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            CheckUnityObjectForNull(ref @object, nameof(Object), severity, logResult, preventPlay);
         }
 
         /// <summary>
@@ -130,8 +168,10 @@ namespace CustomUtility
         public static void CheckUnityObjectForNull<TObject>(ref TObject @object, string objectName,
             ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TObject : Object
         {
-            if (@object == null && logResult) Logging.LogNullReferenceError(objectName, severity);
+            if (@object != null) return;
+            if (logResult) Logging.LogNullReferenceError(objectName, severity);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+
         }
         
         /// <summary>
@@ -190,7 +230,7 @@ namespace CustomUtility
             bool logResult = true, bool preventPlay = false) where TComponent : Component
         {
             TComponent searchComponent = gameObject.GetComponent<TComponent>();
-            CheckComponentForNull(ref searchComponent, gameObject, out bool @null,
+            CheckComponentForNull(ref searchComponent, out bool @null, gameObject,
                 componentName, severity, logResult, preventPlay);
             wasNull = @null;
             return searchComponent;
