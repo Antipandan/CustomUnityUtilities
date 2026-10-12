@@ -8,6 +8,74 @@ namespace CustomUtility
 {
     public static class ReferenceValidator
     {
+
+        /// <summary>
+        /// Checks if a System.Object is null. If so logs a standardized message in the Unity terminal
+        /// </summary>
+        /// <param name="object">System.Object to check for null</param>
+        /// <param name="objectName">Name of the variable</param>
+        /// <param name="severity">How severe should the null reference be</param>
+        /// <param name="preventPlay">Should the null reference prevent being able to enter playmode</param>
+        /// <typeparam name="T">Type that is being checked for null</typeparam>
+        public static void CheckObjectForNull<T>(ref T @object, string objectName = nameof(System.Object),
+            ErrorSeverity severity = ErrorSeverity.Error, bool preventPlay = false) where T : class
+        {
+            if (@object != null) return;
+            Logging.LogNullReferenceError(objectName, severity);
+            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+        }
+        
+        /// <summary>
+        /// Checks if a System.Object is null and logs a standardized message in the Unity terminal.
+        /// Can perform extra functionality if the users desire
+        /// </summary>
+        /// <param name="object">System.Object to check for null</param>
+        /// <param name="gameObject">What gameObject is this reference part of</param>
+        /// <param name="objectName">Variable name of the Reference</param>
+        /// <param name="severity">How severe should a null reference be</param>
+        /// <param name="preventPlay">Should the function prevent play. This parameter wl</param>
+        /// <param name="extraFunctionality">Extra functionality if the user so desires.
+        /// Intended to be used for extra logging information</param>
+        /// <typeparam name="T">Type that is being checked for null</typeparam>
+        public static void CheckObjectForNull<T>(ref T @object, GameObject gameObject = null,
+            string objectName = nameof(System.Object), ErrorSeverity severity = ErrorSeverity.Error,
+            bool preventPlay = false, Action extraFunctionality = null) where T : class
+        {
+            if (@object != null) return;
+            Logging.LogNullReferenceError(objectName, severity, gameObject);
+            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            extraFunctionality?.Invoke();
+        }
+
+
+        /// <summary>
+        /// Checks if a System.Object is null and logs a standardized message in the Unity terminal.
+        /// Can perform extra functionality if the users desire
+        /// </summary>
+        /// <param name="object">System.Object to check for null</param>
+        /// <param name="gameObject">What gameObject is this reference part of</param>
+        /// <param name="objectName">Variable name of the Reference</param>
+        /// <param name="severity">How severe should a null reference be</param>
+        /// <param name="preventPlay">Should the function prevent play. This parameter wl</param>
+        /// <param name="extraFunctionality">Extra functionality if the user so desires.
+        /// Intended to be used for extra logging information</param>
+        /// <typeparam name="T">Type that is being checked for null</typeparam>
+        public static void CheckObjectForNull<T>(ref T @object, out bool @wasNull,
+            GameObject gameObject = null, string objectName = nameof(System.Object),
+            ErrorSeverity severity = ErrorSeverity.Error,
+            bool preventPlay = true, Action extraFunctionality = null) where T : class
+        {
+            if (@object != null)
+            {
+                wasNull = false;
+                return;
+            }
+            wasNull = true;
+            Logging.LogNullReferenceError(objectName, severity, gameObject);
+            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            extraFunctionality?.Invoke();
+        }
+        
         /// <summary>
         /// Checks the given component if null and logs a standardized message in the Unity terminal.
         /// Can perform additional functionality if desired
@@ -90,41 +158,6 @@ namespace CustomUtility
             if (logResult) Logging.LogNullReferenceError(nameof(component), severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
 
-        }
-
-        /// <summary>
-        /// Checks if a System.Object is null and logs a standardized message in the Unity terminal.
-        /// Can perform extra functionality if the users desire
-        /// </summary>
-        /// <param name="object">System.Object to check for null</param>
-        /// <param name="gameObject">What gameObject is this reference part of</param>
-        /// <param name="objectName">Variable name of the Reference</param>
-        /// <param name="severity">How severe should a null reference be</param>
-        /// <param name="preventPlay">Should the function prevent play. This parameter wl</param>
-        /// <param name="extraFunctionality"></param>
-        public static void CheckObjectForNull(ref object @object, GameObject gameObject = null,
-            string objectName = nameof(System.Object), ErrorSeverity severity = ErrorSeverity.Error,
-            bool preventPlay = false, Action extraFunctionality = null)
-        {
-            if (@object != null) return;
-            Logging.LogNullReferenceError(objectName, severity, gameObject);
-            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
-            extraFunctionality?.Invoke();
-        }
-
-        public static void CheckObjectForNull(ref object @object, out bool @wasNull,
-            GameObject gameObject = null, string objectName = nameof(System.Object),
-            ErrorSeverity severity = ErrorSeverity.Error, bool preventPlay = true, Action extraFunctionality = null)
-        {
-            if (@object != null)
-            {
-                wasNull = false;
-                return;
-            }
-            wasNull = true;
-            Logging.LogNullReferenceError(objectName, severity, gameObject);
-            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
-            extraFunctionality?.Invoke();
         }
 
         /// <summary>
