@@ -113,10 +113,18 @@ namespace CustomUtility
         }
 
         public static void CheckObjectForNull(ref object @object, out bool @wasNull,
-            GameObject gameObject = null, string ObjectName = nameof(System.Object),
+            GameObject gameObject = null, string objectName = nameof(System.Object),
             ErrorSeverity severity = ErrorSeverity.Error, bool preventPlay = true, Action extraFunctionality = null)
         {
-            
+            if (@object != null)
+            {
+                wasNull = false;
+                return;
+            }
+            wasNull = true;
+            Logging.LogNullReferenceError(objectName, severity, gameObject);
+            if (preventPlay) ErrorHandling.ExitPlayModeProperly();
+            extraFunctionality?.Invoke();
         }
 
         /// <summary>
