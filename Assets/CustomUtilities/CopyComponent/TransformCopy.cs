@@ -5,6 +5,11 @@ namespace CustomUtility.CopyComponent
 {
     public static class TransformCopy
     {
+        /// <summary>
+        /// Copies the value of get / set properties that are present on source type into instance of target of same type
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
         public static void CopyTransform(this Transform source, Transform target)
         {
             source.CopyPosition(target);
@@ -12,17 +17,17 @@ namespace CustomUtility.CopyComponent
             source.CopyScale(target);
         }
 
-        public static void CopyPosition(this Transform source, Transform target)
+        private static void CopyPosition(this Transform source, Transform target)
         {
             target.position = source.position;
         }
 
-        public static void CopyRotation(this Transform source, Transform target)
+        private static void CopyRotation(this Transform source, Transform target)
         {
             target.rotation = source.rotation;
         }
 
-        public static void CopyScale(this Transform source, Transform target)
+        private static void CopyScale(this Transform source, Transform target)
         {
             target.localScale = source.localScale;
         }

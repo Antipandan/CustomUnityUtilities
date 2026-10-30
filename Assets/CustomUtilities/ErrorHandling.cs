@@ -28,7 +28,7 @@ namespace CustomUtility
             #if UNITY_EDITOR
             return EditorUtility.DisplayDialog("Warning", warningMessage, "OK");
             #endif
-            return true;
+            return false;
         }
 
         /// <summary>

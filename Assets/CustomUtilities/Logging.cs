@@ -4,11 +4,12 @@ using UnityEngine;
 using System.Runtime.CompilerServices;
 using Object = UnityEngine.Object;
 
-
 namespace CustomUtility
 {
     public static class Logging
     {
+        // we don't have to check for null with this!
+        public static Action<string, ErrorSubject> onBuildFailed = (name, subject) => {};
         #region Public Functions
         
         /// <summary>
@@ -23,7 +24,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. This parameter can be left null</param>
-        public static void LogNullReferenceError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogNullReferenceError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.Reference, parentObject, extraLoggingFunction);
@@ -41,7 +42,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. Parameter can be left null</param>
-        public static void LogSingletonError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogSingletonError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.Singleton, parentObject, extraLoggingFunction);
@@ -60,7 +61,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. Parameter can be left null</param>
-        public static void LogPrimitiveHighValueError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogPrimitiveHighValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesHighValue, parentObject, extraLoggingFunction);
@@ -79,7 +80,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other</param>
-        public static void LogPrimitiveLowValueError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogPrimitiveLowValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesLowValue, parentObject, extraLoggingFunction);
@@ -98,7 +99,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. Parameter can be left null</param>
-        public static void LogPrimitiveOddValueError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogPrimitiveOddValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesOddValue, parentObject, extraLoggingFunction);
@@ -116,7 +117,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. Parameter can be left null</param>
-        public static void LogEmptyCollectionError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogEmptyCollectionError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.EmptyCollection, parentObject, extraLoggingFunction);
@@ -134,7 +135,7 @@ namespace CustomUtility
         /// <param name="severity">How severe is the error encountered?</param>
         /// <param name="extraLoggingFunction">Function that can be sent
         /// if the user wants extra logging capability or other. Parameter can be left null</param>
-        public static void LogUnknownError(string errorObjectName,ErrorSeverity severity = ErrorSeverity.None,
+        public static void LogUnknownError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.UnknownError, parentObject, extraLoggingFunction);
@@ -151,7 +152,229 @@ namespace CustomUtility
         {
             LogStandardStringMessageSwitch(message, severity, parentObject);
         }
+        
+        /// <summary>
+        /// Returns the error string of a weak error subject
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        public static string StandardStringMessageWeak(string errorObjectName, ErrorSubject error)
+        {
+            switch (error)
+            {
+                case ErrorSubject.Singleton:
+                    return $"Object ''{errorObjectName}'' was destroyed because a different object of the same type already exists in memory";
+                case ErrorSubject.Reference:
+                    return $"Reference: ''{errorObjectName}'' is null. This reference can be left null";
+                case ErrorSubject.PrimitivesHighValue:
+                    return $"value of: ''{errorObjectName}'' is too high. Consider lowering the value";
+                case ErrorSubject.PrimitivesLowValue:
+                    return $"value of: ''{errorObjectName}'' is too low. Consider increasing the value";
+                case ErrorSubject.PrimitivesOddValue:
+                    return $"value of: ''{errorObjectName}'' was unexpected. Consider changing the value";
+                case ErrorSubject.EmptyCollection:
+                    return $"Collection: ''{errorObjectName}'' is empty. This collection can be left empty";
+                case ErrorSubject.UnknownError:
+                    return $"Unknown Error: ''{errorObjectName}''";
+                default:
+                    return $"The origin of this error is unknown";
+            }
+        }
+        
+        /// <summary>
+        /// Returns string representation of a 'warning' error message
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        public static string StandardStringMessageWarning(string errorObjectName,
+            ErrorSubject error = ErrorSubject.Reference)
+        {
+            switch (error)
+            {
+                case ErrorSubject.Singleton:
+                    return $"Object ''{errorObjectName}'' was destroyed because a different object" +
+                           " of the same type already exists in memory";
+                case ErrorSubject.Reference:
+                    return $"Reference: '{errorObjectName}' is null. Please fill this reference";
+                case ErrorSubject.PrimitivesHighValue:
+                    return $"value of: '{errorObjectName}' is too high. This value should be lowered";
+                case ErrorSubject.PrimitivesLowValue:
+                    return $"value of: '{errorObjectName}' is too low. This value should be increased";
+                case ErrorSubject.PrimitivesOddValue:
+                    return $"value of: '{errorObjectName}' was unexpected. This value should be changed to something else";
+                case ErrorSubject.EmptyCollection:
+                    return $"Collection: '{errorObjectName}' is empty. This collection should not be left empty";
+                case ErrorSubject.UnknownError:
+                    return $"Unknown Error: '{errorObjectName}'. This error should be investigated";
+                default:
+                    return "The origin of this error is unknown. This error should be investigated";
+            }
+        }
+        
+        /// <summary>
+        /// Returns string representation of an 'Error' error message
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        public static string StandardStringMessageError(string errorObjectName,
+            ErrorSubject error = ErrorSubject.Reference)
+        {
+            switch (error)
+            {
+                case ErrorSubject.Singleton:
+                    return $"***Object: '{errorObjectName}' was destroyed because a different object" +
+                           $" of the same type already exists in memory!***";
+                case ErrorSubject.Reference:
+                    return $"***Reference: '{errorObjectName}' is null. This reference needs to be filled!***";
+                case ErrorSubject.PrimitivesHighValue:
+                    return $"***Value of: '{errorObjectName}' is too high. This value MUST be lowered!***";
+                case ErrorSubject.PrimitivesLowValue:
+                    return $"***Value of: '{errorObjectName}' is too low. This value MUST be increased!***";
+                case ErrorSubject.PrimitivesOddValue:
+                    return $"***Value of: '{errorObjectName}' was unexpected. This value MUST be changed to something else!***";
+                case ErrorSubject.EmptyCollection:
+                    return $"***Collection: '{errorObjectName}' is empty. This collection MUST NOT be empty!***";
+                case ErrorSubject.UnknownError:
+                    return $"***Unknown Error: '{errorObjectName}'. The cause of this error MUST be investigated!***";
+                default:
+                    return $"***The origin of this error is unknown. The cause of this error Must be investigated!***";
+            }   
+        }
+        
+                /// <summary>
+        /// Returns string representation of a 'PivotalError' error message
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        public static string StandardStringMessagePivotalError(string errorObjectName, ErrorSubject error = ErrorSubject.Reference)
+        {
+            switch (error)
+            {
+                case ErrorSubject.Singleton:
+                    return $"***Object: '{errorObjectName}' was destroyed because a different object" +
+                           $" of the same type already exists in memory!***";
+                case ErrorSubject.Reference:
+                    return $"***Object '{errorObjectName}' is null. This reference was expected" +
+                           $" to be part of the scene but wasn't found. Ensure that said " +
+                           $"reference / component is present in the current scene!'***";
+                case ErrorSubject.PrimitivesHighValue:
+                    return $"***Value of: '{errorObjectName}' is too high. This value MUST be lowered" +
+                           $" inorder to ensure that things function normally!***";
+                case ErrorSubject.PrimitivesLowValue:
+                    return $"***Value of: '{errorObjectName}' it too low. This value MUST be increased" +
+                           $" inorder to ensure that things function normally!***";
+                case ErrorSubject.PrimitivesOddValue:
+                    return $"***Value of: '{errorObjectName}' was unexpected. This value MUST be changed" +
+                           $" in order to ensure that things function normally!***";
+                case ErrorSubject.EmptyCollection:
+                    return $"***Collection: '{errorObjectName}' is empty. This collection was" +
+                           $" expected to be filled. Fill this collection in order" +
+                           $" to ensure that thing function normally!***";
+                case ErrorSubject.UnknownError:
+                    return $"***Unknown Error: '{errorObjectName}'. The cause of" +
+                           $" this error MUST be investigated!***";
+                default:
+                    return $"***The origin of this error is unknown. The cause of" +
+                           $" this error Must be investigated!***";
+            }
+        }
+                
+        /// <summary>
+        /// Returns string representation of a 'FatalError' error message
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        public static string StandardStringMessageFatalError(string errorObjectName,
+            ErrorSubject error = ErrorSubject.Reference)
+        {
+            const string ending = "Cannot build game. Must fix!";
+            switch (error)
+            {
+                case ErrorSubject.Singleton:
+                    return $"*****Object: {errorObjectName} was DESTROYED because ONLY ONE can exist in the scene. {ending}*****";
+                case ErrorSubject.Reference:
+                    return $"*****Object '{errorObjectName}' is null. This reference MUST" +
+                           $"be part of the scene. Ensure that said " +
+                           $"reference / component is present in the current scene. {ending}*****";
+                case ErrorSubject.PrimitivesHighValue:
+                    return $"*****Value of: '{errorObjectName}' is too high. This value MUST be lowered" +
+                           $" inorder to ensure that things function normally. {ending}*****";
+                case ErrorSubject.PrimitivesLowValue:
+                    return $"*****Value of: '{errorObjectName}' it too low. This value MUST be increased" +
+                           $" inorder to ensure that things function normally. {ending} *****";
+                case ErrorSubject.PrimitivesOddValue:
+                    return $"*****Value of: '{errorObjectName}' was unexpected. This value MUST be changed" +
+                           $" in order to ensure that things function normally. {ending}*****";
+                case ErrorSubject.EmptyCollection:
+                    return $"*****Collection: '{errorObjectName}' is empty. This collection was" +
+                           $" expected to be filled. Fill this collection in order" +
+                           $" to ensure that thing function normally. {ending}*****";
+                case ErrorSubject.UnknownError:
+                    return $"*****Unknown Error: '{errorObjectName}'. The cause of" +
+                           $" this error MUST be investigated. {ending}*****";
+                default:
+                    return $"*****The origin of this error is unknown. The cause of" +
+                           $" this error Must be investigated. {ending}*****";
+            }
+        }
 
+        /// <summary>
+        /// Standardized error logging format to be used for anything logging related.
+        /// </summary>
+        /// <param name="message">Message to be inputted into the format</param>
+        /// <param name="severity">How severe is a given error?</param>
+        /// <returns>String representation of error</returns>
+        // ReSharper disable once InvalidXmlDocComment. This doesn't need to show up since this is only used for when a
+        // fatal error occurs. Yes it is probably best to document it but it will be used very rarely and
+        // might introduce confusion regarding how to best use this method!
+        public static string StandardStandardMessageFormat(string message, ErrorSeverity severity, ErrorSubject subject =  ErrorSubject.Reference)
+        {
+            switch (severity)
+            {
+                case ErrorSeverity.None:
+                    return $"{message}";
+                case ErrorSeverity.Warning:
+                    return $"Warning {message}";
+                case ErrorSeverity.Error:
+                    return $"***Error! {message}***";
+                case ErrorSeverity.ScenePivotal:
+                    return $"**** Pivotal Error! {message} ****";
+                case ErrorSeverity.FatalError:
+                    onBuildFailed.Invoke(message, subject);
+                    break;
+                default:
+                    return "Unknown error";
+            }
+            return "Could not format message";
+        }
+
+
+         /// <summary>
+         /// String representation for all defined errors and error types. Expected to be used for unit tests but could also be used in projects.
+         /// </summary>
+         /// <param name="errorObjectName">Name of object that caused an error</param>
+         /// <param name="error">What kind of error occured?</param>
+         /// <param name="severity">How severe is the error encountered?</param>
+        public static string AllErrorSubjectSeverityStrings(string errorObjectName,
+            ErrorSubject error = ErrorSubject.Reference, ErrorSeverity severity = ErrorSeverity.None)
+        {
+            switch (severity)
+            {
+                case ErrorSeverity.None:
+                    return StandardStringMessageWeak(errorObjectName, error);
+                case ErrorSeverity.Warning:
+                    return StandardStringMessageWarning(errorObjectName, error);
+                case ErrorSeverity.Error:
+                    return StandardStringMessageError(errorObjectName, error);
+                case ErrorSeverity.ScenePivotal:
+                    return StandardStringMessagePivotalError(errorObjectName, error);
+                case ErrorSeverity.FatalError:
+                    onBuildFailed.Invoke(errorObjectName, error);
+                    return StandardStringMessageFatalError(errorObjectName, error);
+                default:
+                    return $"Severity: {severity.ToString()} could not be found???";
+            }
+        }
         #endregion
 
         #region Private Functions
@@ -166,36 +389,7 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogStandardStringMessageWeak(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
-#if UNITY_EDITOR
-            switch (error)
-            {
-                case ErrorSubject.Singleton:
-                    Debug.Log($"Object ''{errorObjectName}'' was destroyed because a different object" +
-                              $" of the same type already exists in memory", parentObject);
-                    break;
-                case ErrorSubject.Reference:
-                    Debug.Log($"Reference: ''{errorObjectName}'' is null. This reference can be left null", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesHighValue:
-                    Debug.Log($"value of: ''{errorObjectName}'' is too high. Consider lowering the value", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesLowValue:
-                    Debug.Log($"value of: ''{errorObjectName}'' is too low. Consider increasing the value", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesOddValue:
-                    Debug.Log($"value of: ''{errorObjectName}'' was unexpected. Consider changing the value", parentObject);
-                    break;
-                case ErrorSubject.EmptyCollection:
-                    Debug.Log($"Collection: ''{errorObjectName}'' is empty. This collection can be left empty", parentObject);
-                    break;
-                case ErrorSubject.UnknownError:
-                    Debug.Log($"Unknown Error: ''{errorObjectName}''", parentObject);
-                    break;
-                default:
-                    Debug.Log($"The origin of this error is unknown", parentObject);
-                    break;
-            }
-#endif
+            Debug.Log(StandardStringMessageWeak(errorObjectName, error), parentObject);
         }
         
         /// <summary>
@@ -208,37 +402,7 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogWarningStandardStringMessage(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
-#if UNITY_EDITOR
-
-            switch (error)
-            {
-                case ErrorSubject.Singleton:
-                    Debug.LogWarning($"Object ''{errorObjectName}'' was destroyed because a different object" +
-                              $" of the same type already exists in memory", parentObject);
-                    break;
-                case ErrorSubject.Reference:
-                    Debug.LogWarning($"Reference: '{errorObjectName}' is null. Please fill this reference", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesHighValue:
-                    Debug.LogWarning($"value of: '{errorObjectName}' is too high. This value should be lowered", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesLowValue:
-                    Debug.LogWarning($"value of: '{errorObjectName}' is too low. This value should be increased", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesOddValue:
-                    Debug.LogWarning($"value of: '{errorObjectName}' was unexpected. This value should be changed to something else", parentObject);
-                    break;
-                case ErrorSubject.EmptyCollection:
-                    Debug.LogWarning($"Collection: '{errorObjectName}' is empty. This collection should not be left empty", parentObject);
-                    break;
-                case ErrorSubject.UnknownError:
-                    Debug.LogWarning($"Unknown Error: '{errorObjectName}'. This error should be investigated", parentObject);
-                    break;
-                default:
-                    Debug.LogWarning($"The origin of this error is unknown. This error should be investigated", parentObject);
-                    break;
-            }
-#endif
+            Debug.LogWarning(StandardStringMessageWarning(errorObjectName, error), parentObject);
         }
         
         /// <summary>
@@ -251,36 +415,7 @@ namespace CustomUtility
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static void LogErrorStandardStringMessage(string errorObjectName, ErrorSubject error = ErrorSubject.Reference, Object parentObject = null)
         {
-#if UNITY_EDITOR
-            switch (error)
-            {
-                case ErrorSubject.Singleton:
-                    Debug.LogError($"***Object: '{errorObjectName}' was destroyed because a different object" +
-                                     $" of the same type already exists in memory!***", parentObject);
-                    break;
-                case ErrorSubject.Reference:
-                    Debug.LogError($"***Reference: '{errorObjectName}' is null. This reference needs to be filled!***", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesHighValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' is too high. This value MUST be lowered!***", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesLowValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' is too low. This value MUST be increased!***", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesOddValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' was unexpected. This value MUST be changed to something else!***", parentObject);
-                    break;
-                case ErrorSubject.EmptyCollection:
-                    Debug.LogError($"Collection: '{errorObjectName}' is empty. This collection MUST NOT be empty!***", parentObject);
-                    break;
-                case ErrorSubject.UnknownError:
-                    Debug.LogError($"***Unknown Error: '{errorObjectName}'. The cause of this error MUST be investigated!***", parentObject);
-                    break;
-                default:
-                    Debug.LogError($"***The origin of this error is unknown. The cause of this error Must be investigated!***", parentObject);
-                    break;
-            }   
-#endif
+            Debug.LogError(StandardStringMessageError(errorObjectName, error), parentObject);
         }
 
         /// <summary>
@@ -292,45 +427,8 @@ namespace CustomUtility
         /// <param name="parentObject">UnityEngine.Object where this error occured. Consider providing a reference to simplify debugging</param>
         private static void LogPivotalStringMessage(string errorObjectName, ErrorSubject error,
             Object parentObject = null)
-
         {
-            switch (error)
-            {
-                case ErrorSubject.Singleton:
-                    Debug.LogError($"***Object: '{errorObjectName}' was destroyed because a different object" +
-                                   $" of the same type already exists in memory!***", parentObject);
-                    break;
-                case ErrorSubject.Reference:
-                    Debug.LogError($"***Object '{errorObjectName}' is null. This reference was expected" +
-                                   $" to be part of the scene but wasn't found. Ensure that said " +
-                                   $"reference / component is present in the current scene!'***", parentObject);
-                    break;
-                case ErrorSubject.PrimitivesHighValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' is too high. This value MUST be lowered" +
-                                   $" inorder to ensure that things function normally!***");
-                    break;
-                case ErrorSubject.PrimitivesLowValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' it too low. This value MUST be increased" +
-                                   $" inorder to ensure that things function normally!*** ***");
-                    break;
-                case ErrorSubject.PrimitivesOddValue:
-                    Debug.LogError($"***Value of: '{errorObjectName}' was unexpected. This value MUST be changed" +
-                                   $" in order to ensure that things function normally!***", parentObject);
-                    break;
-                case ErrorSubject.EmptyCollection:
-                    Debug.LogError($"Collection: '{errorObjectName}' is empty. This collection was" +
-                                   $" expected to be filled. Fill this collection in order" +
-                                   $" to ensure that thing function normally!***", parentObject);
-                    break;
-                case ErrorSubject.UnknownError:
-                    Debug.LogError($"***Unknown Error: '{errorObjectName}'. The cause of" +
-                                   $" this error MUST be investigated!***", parentObject);
-                    break;
-                default:
-                    Debug.LogError($"***The origin of this error is unknown. The cause of" +
-                                   $" this error Must be investigated!***", parentObject);
-                    break;
-            }
+            Debug.LogError(StandardStringMessagePivotalError(errorObjectName, error), parentObject);
         }
 
         /// <summary>
@@ -357,7 +455,8 @@ namespace CustomUtility
                     LogPivotalStringMessage(errorObjectName, error, parentObject);
                     break;
                 case ErrorSeverity.FatalError:
-                    // ThrowStandardBuildError();
+                    Debug.Log($"fatal error");
+                    onBuildFailed.Invoke(errorObjectName, error);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
@@ -385,30 +484,31 @@ namespace CustomUtility
         /// </summary>
         /// <param name="message">Message to be output alongside other formating</param>
         /// <param name="severity">How severe is the message the user wants to convey</param>
-        /// <param name="parentObject">Where does this message come from? E.g. what GameObject. Can be left null</param>
+        /// <param name="parentObject">Where does this message come from? E.g. what GameObject? Parameter can be left null</param>
         private static void LogStandardStringMessageSwitch(string message, ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null)
         {
+            string output = StandardStandardMessageFormat(message, severity);
             switch (severity)
             {
                 case ErrorSeverity.None:
-                    Debug.Log($"{message}", parentObject);
+                    Debug.Log(output, parentObject);
                     break;
                 case ErrorSeverity.Warning:
-                    Debug.Log($"Warning {message}", parentObject);
+                    Debug.LogWarning(output, parentObject);
                     break;
                 case ErrorSeverity.Error:
-                    Debug.LogError($"***Error! {message}***", parentObject);
-                    break;
                 case ErrorSeverity.ScenePivotal:
-                    Debug.LogError($"**** Pivotal Error! {message} ****", parentObject);
+                    Debug.LogError(output, parentObject);
                     break;
                 case ErrorSeverity.FatalError:
-                    Debug.LogError($"***** FATAL ERROR! {message} This *****", parentObject);
+                    Debug.LogError($"{nameof(ErrorSeverity.FatalError)} is editor only.");
                     break;
+                default:
+                    // I don't know what this means kind of
+                    throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
             }
         }
-
         #endregion
     }
 

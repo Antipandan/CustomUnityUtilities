@@ -5,24 +5,30 @@ namespace CustomUtility.CopyComponent
 {
     public static class RectTransformCopy
     {
+        /// <summary>
+        /// Copies the value of get / set properties that are present on source type into instance of target of same type
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
         public static void CopyRectTransform(this RectTransform source, RectTransform target)
         {
             source.CopyAnchor(target);
-            source.CopySize(target);
+            source.CopyTransform(target);
         }
 
-        public static void CopyAnchor(this RectTransform source, RectTransform target)
+        private static void CopyAnchor(this RectTransform source, RectTransform target)
         {
             source.anchoredPosition = target.anchoredPosition;
             source.anchorMin = target.anchorMin;
             source.anchorMax = target.anchorMax;
         }
 
-        public static void CopySize(this RectTransform source, RectTransform target)
+        private static void CopyTransform(this RectTransform source, RectTransform target)
         {
-            source.position = target.position;
-            source.rotation = target.rotation;
-            source.localScale = target.localScale;
+            target.position = source.position;
+            target.anchoredPosition = source.anchoredPosition;
+            target.rotation = source.rotation;
+            target.position = source.position;
         }
     }
 }
