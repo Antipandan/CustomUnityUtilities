@@ -8,12 +8,11 @@ namespace CustomUtility
 {
     public static class Logging
     {
-        // we don't have to check for null with this!
+        private static Action LoggingMethods;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void PublishCallback()
+        static Logging()
         {
-            Debug.Log($"load1");
+            
         }
         #region Public Functions
         
@@ -32,7 +31,10 @@ namespace CustomUtility
         public static void LogNullReferenceError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.Reference, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
 
         /// <summary>
@@ -50,7 +52,10 @@ namespace CustomUtility
         public static void LogSingletonError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.Singleton, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
 
         /// <summary>
@@ -69,7 +74,10 @@ namespace CustomUtility
         public static void LogPrimitiveHighValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesHighValue, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
 
         /// <summary>
@@ -88,7 +96,10 @@ namespace CustomUtility
         public static void LogPrimitiveLowValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesLowValue, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
 
         /// <summary>
@@ -107,7 +118,10 @@ namespace CustomUtility
         public static void LogPrimitiveOddValueError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.PrimitivesOddValue, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
         
         /// <summary>
@@ -125,7 +139,10 @@ namespace CustomUtility
         public static void LogEmptyCollectionError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.EmptyCollection, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
 
         /// <summary>
@@ -143,7 +160,10 @@ namespace CustomUtility
         public static void LogUnknownError(string errorObjectName = "object",ErrorSeverity severity = ErrorSeverity.None,
             Object parentObject = null, Action extraLoggingFunction = null)
         {
+#if UNITY_EDITOR
             StandardLoggingOutPut(errorObjectName, severity, ErrorSubject.UnknownError, parentObject, extraLoggingFunction);
+#endif
+            return;
         }
         
         /// <summary>
@@ -155,7 +175,10 @@ namespace CustomUtility
         /// <param name="parentObject">From what GameObject / Unity.Object did this message originate from?</param>
         public static void LogRegularStringMessage(string message, ErrorSeverity severity = ErrorSeverity.None, Object parentObject = null)
         {
+#if UNITY_EDITOR
             LogStandardStringMessageSwitch(message, severity, parentObject);
+#endif
+            return;
         }
         
         /// <summary>
@@ -329,10 +352,7 @@ namespace CustomUtility
         /// <param name="message">Message to be inputted into the format</param>
         /// <param name="severity">How severe is a given error?</param>
         /// <returns>String representation of error</returns>
-        // ReSharper disable once InvalidXmlDocComment. This doesn't need to show up since this is only used for when a
-        // fatal error occurs. Yes it is probably best to document it but it will be used very rarely and
-        // might introduce confusion regarding how to best use this method!
-        public static string StandardStandardMessageFormat(string message, ErrorSeverity severity, ErrorSubject subject =  ErrorSubject.Reference)
+        public static string StandardStandardMessageFormat(string message, ErrorSeverity severity)
         {
             switch (severity)
             {
@@ -349,7 +369,6 @@ namespace CustomUtility
                 default:
                     return "Unknown error";
             }
-            return "Could not format message";
         }
 
 
@@ -434,6 +453,13 @@ namespace CustomUtility
             Debug.LogError(StandardStringMessagePivotalError(errorObjectName, error), parentObject);
         }
 
+        /// <summary>
+        /// Method Containing standard responses to parameters defined in method signature. Logs a standardized message
+        /// in the unity console hinting at the fact that said error should cause the finished build to not run at all!
+        /// </summary>
+        /// <param name="errorObjectName">Name of object that caused an error</param>
+        /// <param name="error">What kind of error occured?</param>
+        /// <param name="parentObject">UnityEngine.Object where this error occured. Consider providing a reference to simplify debugging</param>
         private static void LogFatalErrorStringMessage(string errorObjectName, ErrorSubject error,
             Object parentObject = null)
         {
@@ -465,6 +491,7 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.FatalError:
                     LogFatalErrorStringMessage(errorObjectName, error, parentObject);
+                    HandleBuildFailures();
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
@@ -500,7 +527,7 @@ namespace CustomUtility
             switch (severity)
             {
                 case ErrorSeverity.None:
-                    Debug.Log(output, parentObject);
+                    Debug.Log(output, parentObject);                 
                     break;
                 case ErrorSeverity.Warning:
                     Debug.LogWarning(output, parentObject);
@@ -509,11 +536,20 @@ namespace CustomUtility
                 case ErrorSeverity.ScenePivotal:
                 case ErrorSeverity.FatalError:
                     Debug.LogError(output, parentObject);
+                    HandleBuildFailures();
                     break;
                 default:
                     // I don't know what this means kind of
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
             }
+        }
+
+        /// <summary>
+        /// Handles quiting application is and logging message explaining what needs to be fixed vaguely.
+        /// </summary>
+        private static void HandleBuildFailures()
+        {
+            Application.Quit((int)ExitCodes.UndefinedError);
         }
         #endregion
     }

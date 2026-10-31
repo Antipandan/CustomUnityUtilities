@@ -1,5 +1,6 @@
 ﻿using Unity.VisualScripting;
 using UnityEditor;
+#pragma warning disable CS0162 // Unreachable code detected
 
 namespace CustomUtility
 {
