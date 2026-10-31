@@ -36,7 +36,7 @@ namespace CustomUtility
         [Test, Order((int)ErrorSeverity.FatalError)]
         public void LogFatalErrorSeverity()
         {
-            Assert.Throws<BuildFailedException>(() =>  LogTest(message, ErrorSeverity.FatalError));
+            LogTest(message, ErrorSeverity.FatalError);
         }
 
         [Test]

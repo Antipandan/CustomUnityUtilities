@@ -7,13 +7,14 @@ namespace CustomUtility
 {
     public sealed class BuildCancel : IPreprocessBuildWithReport
     {
-        public static bool preventPlay = false;
-        
+        public static bool stopBuild = false;
         public int callbackOrder { get => 0; }
-        
         public void OnPreprocessBuild(BuildReport report)
         {
-            throw new BuildFailedException("Build manually failed.");
+            if (stopBuild)
+            {
+                throw new BuildFailedException("Build Failed Manually");
+            }
         }
     }
 }

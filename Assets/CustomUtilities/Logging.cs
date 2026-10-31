@@ -9,7 +9,12 @@ namespace CustomUtility
     public static class Logging
     {
         // we don't have to check for null with this!
-        public static Action<string, ErrorSubject> onBuildFailed = (name, subject) => {};
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void PublishCallback()
+        {
+            Debug.Log($"load1");
+        }
         #region Public Functions
         
         /// <summary>
@@ -251,31 +256,31 @@ namespace CustomUtility
             switch (error)
             {
                 case ErrorSubject.Singleton:
-                    return $"***Object: '{errorObjectName}' was destroyed because a different object" +
-                           $" of the same type already exists in memory!***";
+                    return $"****Object: '{errorObjectName}' was destroyed because a different object" +
+                           $" of the same type already exists in memory!****";
                 case ErrorSubject.Reference:
-                    return $"***Object '{errorObjectName}' is null. This reference was expected" +
+                    return $"****Object '{errorObjectName}' is null. This reference was expected" +
                            $" to be part of the scene but wasn't found. Ensure that said " +
                            $"reference / component is present in the current scene!'***";
                 case ErrorSubject.PrimitivesHighValue:
-                    return $"***Value of: '{errorObjectName}' is too high. This value MUST be lowered" +
-                           $" inorder to ensure that things function normally!***";
+                    return $"****Value of: '{errorObjectName}' is too high. This value MUST be lowered" +
+                           $" inorder to ensure that things function normally!****";
                 case ErrorSubject.PrimitivesLowValue:
-                    return $"***Value of: '{errorObjectName}' it too low. This value MUST be increased" +
-                           $" inorder to ensure that things function normally!***";
+                    return $"****Value of: '{errorObjectName}' it too low. This value MUST be increased" +
+                           $" inorder to ensure that things function normally!****";
                 case ErrorSubject.PrimitivesOddValue:
-                    return $"***Value of: '{errorObjectName}' was unexpected. This value MUST be changed" +
-                           $" in order to ensure that things function normally!***";
+                    return $"****Value of: '{errorObjectName}' was unexpected. This value MUST be changed" +
+                           $" in order to ensure that things function normally!****";
                 case ErrorSubject.EmptyCollection:
-                    return $"***Collection: '{errorObjectName}' is empty. This collection was" +
+                    return $"****Collection: '{errorObjectName}' is empty. This collection was" +
                            $" expected to be filled. Fill this collection in order" +
-                           $" to ensure that thing function normally!***";
+                           $" to ensure that thing function normally!****";
                 case ErrorSubject.UnknownError:
-                    return $"***Unknown Error: '{errorObjectName}'. The cause of" +
-                           $" this error MUST be investigated!***";
+                    return $"****Unknown Error: '{errorObjectName}'. The cause of" +
+                           $" this error MUST be investigated!****";
                 default:
-                    return $"***The origin of this error is unknown. The cause of" +
-                           $" this error Must be investigated!***";
+                    return $"****The origin of this error is unknown. The cause of" +
+                           $" this error Must be investigated!****";
             }
         }
                 
@@ -287,7 +292,7 @@ namespace CustomUtility
         public static string StandardStringMessageFatalError(string errorObjectName,
             ErrorSubject error = ErrorSubject.Reference)
         {
-            const string ending = "Cannot build game. Must fix!";
+            const string ending = "Building the game will result in catastrophic errors. DO NOT BUILD";
             switch (error)
             {
                 case ErrorSubject.Singleton:
@@ -340,8 +345,7 @@ namespace CustomUtility
                 case ErrorSeverity.ScenePivotal:
                     return $"**** Pivotal Error! {message} ****";
                 case ErrorSeverity.FatalError:
-                    onBuildFailed.Invoke(message, subject);
-                    break;
+                    return $"***** Fatal Error!!! {message} *****";
                 default:
                     return "Unknown error";
             }
@@ -369,7 +373,6 @@ namespace CustomUtility
                 case ErrorSeverity.ScenePivotal:
                     return StandardStringMessagePivotalError(errorObjectName, error);
                 case ErrorSeverity.FatalError:
-                    onBuildFailed.Invoke(errorObjectName, error);
                     return StandardStringMessageFatalError(errorObjectName, error);
                 default:
                     return $"Severity: {severity.ToString()} could not be found???";
@@ -431,6 +434,12 @@ namespace CustomUtility
             Debug.LogError(StandardStringMessagePivotalError(errorObjectName, error), parentObject);
         }
 
+        private static void LogFatalErrorStringMessage(string errorObjectName, ErrorSubject error,
+            Object parentObject = null)
+        {
+            Debug.LogError(StandardStringMessageFatalError(errorObjectName, error), parentObject);
+        }
+
         /// <summary>
         /// Standard design of a switch case designed to forward responsibility to appropriate functions handling specified severity
         /// </summary>
@@ -455,8 +464,7 @@ namespace CustomUtility
                     LogPivotalStringMessage(errorObjectName, error, parentObject);
                     break;
                 case ErrorSeverity.FatalError:
-                    Debug.Log($"fatal error");
-                    onBuildFailed.Invoke(errorObjectName, error);
+                    LogFatalErrorStringMessage(errorObjectName, error, parentObject);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
@@ -499,10 +507,8 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.Error:
                 case ErrorSeverity.ScenePivotal:
-                    Debug.LogError(output, parentObject);
-                    break;
                 case ErrorSeverity.FatalError:
-                    Debug.LogError($"{nameof(ErrorSeverity.FatalError)} is editor only.");
+                    Debug.LogError(output, parentObject);
                     break;
                 default:
                     // I don't know what this means kind of
