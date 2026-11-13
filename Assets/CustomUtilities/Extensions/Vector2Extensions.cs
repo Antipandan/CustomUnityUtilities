@@ -1,0 +1,65 @@
+﻿using UnityEngine;
+using System;
+using Random = System.Random;
+
+namespace CustomUtility
+{
+    public static class Vector2Extensions
+    {
+        /// <summary>
+        /// clamps the X and Y value of a Vector2. The min vector establishes the minimum x and y values respectively.
+        /// Max vector establishes the maximum x and y values respectively
+        /// </summary>
+        /// <param name="currentVector">Vector to clamp</param>
+        /// <param name="min">minimum x and y values</param>
+        /// <param name="max">maximum x and y values</param>
+        public static Vector2 Clamp(this Vector2 currentVector, Vector2 min, Vector2 max)
+        {
+            currentVector.x = Mathf.Clamp(currentVector.x, min.x, max.x);
+            currentVector.y = Mathf.Clamp(currentVector.y, min.y, max.y);
+            return currentVector;
+        }
+
+        /// <summary>
+        /// Constructs a randomized vector based on a min and max Vector provided by the user
+        /// </summary>
+        /// <param name="currentVector">Used to make method act as an extension. This parameter is useless here</param>
+        /// <param name="minVal">Minimum value the vector will have</param>
+        /// <param name="maxVal">Maximum value the vector will have</param>
+        /// <param name="rand">Randomize class used for getting random values. Can be left null but providing a value is recommended</param>
+        /// <returns>Randomized Vector</returns>
+        public static Vector2 RandomizeVector(this Vector2 currentVector, Vector2 minVal, Vector2 maxVal,
+            Random rand = null)
+        {
+            Random localRand = rand ?? new Random();
+            return new Vector2(localRand.RangeFloat(minVal.x, maxVal.x), localRand.RangeFloat(minVal.y, maxVal.y));
+        }
+
+        /// <summary>
+        /// Rotates a Vector2 around a given point
+        /// </summary>
+        /// <param name="currentVector"></param>
+        /// <param name="point"></param>
+        /// <param name="angle"></param>
+        /// <returns></returns>
+        public static Vector2 RotateAroundPoint(this Vector2 currentVector, Vector2 point, float angle = 0f)
+        {
+            // row major matrix
+            Matrix2x2 rotationMatrix = Matrix2x2.ConstructRotationMatrix(angle);
+            Vector2 diff = currentVector - point;
+            Vector2 rotatedDiff = diff * rotationMatrix;
+            return rotatedDiff + point;
+        }
+
+        /// <summary>
+        /// Constructs a Vector that represents a perdendicular line to the input Vector
+        /// </summary>
+        /// <param name="lhs"></param>
+        /// <returns></returns>
+        public static Vector2 Perpendicular(this Vector2 lhs)
+        {
+            return new Vector2(-lhs.y, lhs.x);
+        }
+        
+    }
+}
