@@ -1,7 +1,5 @@
 ﻿using NUnit.Framework;
-using UnityEditor.Build;
 using UnityEngine.TestTools;
-using UnityEngine;
 
 namespace CustomUtility
 {
