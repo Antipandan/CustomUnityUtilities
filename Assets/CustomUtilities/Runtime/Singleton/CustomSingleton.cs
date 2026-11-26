@@ -1,0 +1,50 @@
+﻿using UnityEngine;
+
+namespace CustomUtility.Singleton
+{
+    public class CustomSingleton<T> : CustomMonobehaviour where T : MonoBehaviour
+    {
+        protected static T instance = null;
+
+        public static T Instance
+        {
+            get
+            {
+                if (instance == null) instance = CreateInstance();
+                return instance;
+            }
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            CheckSingleton();
+        }
+    
+        private void CheckSingleton(bool destroySingleton = false)
+        {
+            if (instance == null) instance = FindAnyObjectByType<T>();
+            else
+            {
+                if (instance == null) instance = CreateInstance();
+                else
+                {
+                    Debug.Log($"destroy singleton {typeof(T).Name}");
+                    Destroy(destroySingleton ? gameObject : instance);
+                }
+            }
+        }
+
+        private static T CreateInstance()
+        {
+            T singleton = new GameObject().AddComponent<T>();
+            singleton.name = singleton.ToString();
+            return singleton;
+        }
+
+        public override string ToString()
+        {
+            return $"Singleton {typeof(T).Name} Auto Generated";
+        }
+    }
+}

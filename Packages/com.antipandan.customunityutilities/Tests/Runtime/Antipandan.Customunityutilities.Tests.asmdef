@@ -1,0 +1,11 @@
+{
+    "name": "Antipandan.Customunityutilities.Tests",
+    "references": [
+        "Antipandan.Customunityutilities"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": []
+}

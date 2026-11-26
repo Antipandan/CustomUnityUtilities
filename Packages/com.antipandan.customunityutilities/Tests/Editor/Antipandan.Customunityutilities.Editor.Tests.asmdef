@@ -1,0 +1,14 @@
+{
+    "name": "Antipandan.Customunityutilities.Editor.Tests",
+    "references": [
+        "Antipandan.Customunityutilities.Editor",
+        "Antipandan.Customunityutilities"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using System;
 using Random = System.Random;
 
 namespace CustomUtility
@@ -35,31 +34,54 @@ namespace CustomUtility
             return new Vector2(localRand.RangeFloat(minVal.x, maxVal.x), localRand.RangeFloat(minVal.y, maxVal.y));
         }
 
-        /// <summary>
-        /// Rotates a Vector2 around a given point
-        /// </summary>
-        /// <param name="currentVector"></param>
-        /// <param name="point"></param>
-        /// <param name="angle"></param>
-        /// <returns></returns>
+        public static void RandomizeVectorRef(this ref Vector2 currentVector, Vector2 minVal, Vector2 maxVal, Random rand = null)
+        {
+            Random localRand = rand ?? new Random();
+            currentVector = new Vector2(localRand.RangeFloat(minVal.x, maxVal.x), localRand.RangeFloat(minVal.y, maxVal.y));
+        }
+
         public static Vector2 RotateAroundPoint(this Vector2 currentVector, Vector2 point, float angle = 0f)
         {
             // row major matrix
-            Matrix2x2 rotationMatrix = Matrix2x2.ConstructRotationMatrix(angle);
+            Matrix2x2 rotationMatrix = new Matrix2x2(
+                Mathf.Cos(angle), Mathf.Sin(angle),
+                -Mathf.Sin(angle), Mathf.Cos(angle));
             Vector2 diff = currentVector - point;
             Vector2 rotatedDiff = diff * rotationMatrix;
             return rotatedDiff + point;
         }
 
-        /// <summary>
-        /// Constructs a Vector that represents a perdendicular line to the input Vector
-        /// </summary>
-        /// <param name="lhs"></param>
-        /// <returns></returns>
         public static Vector2 Perpendicular(this Vector2 lhs)
         {
             return new Vector2(-lhs.y, lhs.x);
         }
+
+        /// <summary>
+        /// Creates a new vector that points the direction from specified vector to a different point.
+        /// If point isnt specified the default value (0,0) will be used which makes  it so resulting
+        /// is pointing towards the origin
+        /// </summary>
+        /// <param name="vector">Vector to get the starting direction of</param>
+        /// <param name="point">Vector to where the resulting vector shall point</param>
+        /// <returns>Vector point towards <paramref name="point"/>></returns>
+        public static Vector2 PointTowardsPoint(this Vector2 vector, Vector2 point = default)
+        {
+            return point - vector;
+        }
+
+        public static Vector2 TripleCrossProduct(this Vector2 newVector, Vector3 oldVector)
+        {
+            Vector3 difference = oldVector - (Vector3)newVector;
+            Vector3 toOrigin = -newVector;
+            Vector3 tripleCross = Vector3.Cross(Vector3.Cross(difference, toOrigin), difference);
+            return tripleCross;
+        }
+
+        public static Vector2 TripleCrossProduct(this Vector2 v1, Vector2 v2, Vector2 v3)
+        {
+            return Vector3.Cross(Vector3.Cross(v1, v2), v3);
+        }
         
+
     }
 }

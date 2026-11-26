@@ -9,11 +9,7 @@ namespace CustomUtility
     public static class Logging
     {
         private static Action LoggingMethods;
-
-        static Logging()
-        {
-            
-        }
+        
         #region Public Functions
         
         /// <summary>

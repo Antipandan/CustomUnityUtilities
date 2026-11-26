@@ -7,8 +7,20 @@ namespace CustomUtility.Editor
 {
     public sealed class BuildCancel : IPreprocessBuildWithReport
     {
-        public static bool stopBuild = false;
+        private static bool stopBuild = false;
+
+        public static bool StopBuild
+        {
+            get => stopBuild;
+        }
+        
         public int callbackOrder { get => 0; }
+
+        public static void PreventBuild()
+        {
+            stopBuild = true;
+        }
+        
         public void OnPreprocessBuild(BuildReport report)
         {
             if (stopBuild)

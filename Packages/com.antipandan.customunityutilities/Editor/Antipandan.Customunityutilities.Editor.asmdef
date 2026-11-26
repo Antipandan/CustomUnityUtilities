@@ -1,0 +1,10 @@
+{
+    "name": "Antipandan.Customunityutilities.Editor",
+    "references": [
+      "Antipandan.Customunityutilities"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

@@ -10,7 +10,7 @@ namespace CustomUtility.CopyComponent
         /// </summary>
         /// <param name="source">Component to copy from</param>
         /// <param name="target">Component to paste values to</param>
-        public static void CopyCustomCollider2D(this EdgeCollider2D source, EdgeCollider2D target)
+        public static void CopyCustomCollider2D(this CustomCollider2D source, CustomCollider2D target)
         {
             source.CopyCollider2D(target);
         }
