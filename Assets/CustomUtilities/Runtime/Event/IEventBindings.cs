@@ -33,6 +33,16 @@ public interface IEventBindings<T>
         }
     }
 
+    public Action OnEventNoArgsMethods
+    {
+        get;
+    }
+
+    public Action<T> EventArgsMethods
+    {
+        get;
+    }
+
     public Type BindingType
     {
         get => typeof(T);
