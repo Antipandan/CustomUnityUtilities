@@ -33,6 +33,26 @@ public interface IEventBindings<T>
         }
     }
 
+    public Action OnEventNoArgsMethods
+    {
+        get;
+    }
+
+    public Action<T> EventArgsMethods
+    {
+        get;
+    }
+
+    public bool HasArgs
+    {
+        get
+        {
+            Delegate[] methods = EventArgsMethods?.GetInvocationList();
+            if (methods == null) return false;
+            return methods.Length > 0;
+        }
+    }
+
     public Type BindingType
     {
         get => typeof(T);

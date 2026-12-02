@@ -7,7 +7,9 @@ public class EventBinding<T> : IEventBindings<T>
     
     event Action<T> IEventBindings<T>.OnEvent { add => onEvent += value; remove => onEvent -= value; }
     event Action IEventBindings<T>.OnEventNoArgs { add => onEventNoArgs += value; remove => onEventNoArgs -= value; }
-    
+    public Action OnEventNoArgsMethods { get => onEventNoArgs;}
+    public Action<T> EventArgsMethods { get => onEvent; }
+
     public EventBinding(Action<T> @event)
     {
         this.onEvent = @event;

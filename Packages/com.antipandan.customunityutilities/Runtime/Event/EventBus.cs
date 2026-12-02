@@ -1,33 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public static class EventBus<T>
 {
-    private static readonly Dictionary<Type, IEventBindings<T>> bindings = new Dictionary<Type, IEventBindings<T>>();
+    private static readonly HashSet<IEventBindings<T>> bindings = new HashSet<IEventBindings<T>>();
 
     public static void Register(IEventBindings<T> binding)
     {
-        bindings.Add(typeof(T), binding); 
+        HandleClearing();
+        bindings.Add(binding);
     }
 
-    public static void DeRegister()
+    public static void DeRegisterAll()
     {
-        bindings.Remove(typeof(T));
+        bindings.Clear();
+    }
+
+    public static void DeRegister(IEventBindings<T> binding)
+    {
+        bindings.Remove(binding);
     }
 
     public static void Raise(T arg)
     {
-        IEventBindings<T> binding = bindings[typeof(T)];
-        if (binding == null) return;
-        binding.PublishOnEvent(arg);
-        binding.PublishOnEventNoArgs();
+        foreach (IEventBindings<T> binding in bindings)
+        {
+            binding.PublishOnEvent(arg);
+            binding.PublishOnEventNoArgs();
+        }
     }
 
     public static void Raise()
     {
-        IEventBindings<T> binding = bindings[typeof(T)];
-        binding?.PublishOnEventNoArgs();
+        foreach (IEventBindings<T> binding in bindings)
+        {
+            binding.PublishOnEventNoArgs();
+        }
     }
     
     private static void HandleClearing()

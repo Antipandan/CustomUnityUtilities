@@ -1,7 +1,7 @@
 {
   "name": "com.antipandan.customunityutilities",
   "displayName": "CustomUnityUtilities",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "unity": "6000.3",
   "unityRelease": "9f1",
   "description": "Collection of Classes that have simplified my development experience.\nPackage includes but is not limited to\n- Custom Monobehaviour base class implementations\n- Extentions for various commonly used classes Both Unity and C#\n- Universal logging formats\n\nThis package is intended for programmer use. \nContents may be updated in the future sans update schedule.",

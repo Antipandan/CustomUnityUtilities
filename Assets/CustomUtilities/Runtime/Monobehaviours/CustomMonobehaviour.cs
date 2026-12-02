@@ -6,7 +6,7 @@ namespace CustomUtility
     /// <summary>
     /// Custom implementation of Monobehaviour that contains virtual methods that I often find myself using
     /// </summary>
-    public abstract class CustomMonobehaviour : MonoBehaviour
+    public abstract class CustomMonoBehaviour : MonoBehaviour
     {
         protected virtual void Awake()
         {
@@ -16,11 +16,6 @@ namespace CustomUtility
         protected virtual void OnEnable()
         {
             SubscribeEvents();
-        }
-
-        protected virtual void Start()
-        {
-            
         }
 
         protected virtual void OnDisable()

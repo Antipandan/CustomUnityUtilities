@@ -1,57 +1,68 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public static class EventBus<T>
 {
-    private static readonly Dictionary<Type, IEventBindings<T>> bindings = new Dictionary<Type, IEventBindings<T>>();
+    private static readonly HashSet<IEventBindings<T>> bindings = new HashSet<IEventBindings<T>>();
 
+    /// <summary>
+    /// Register an IEventBinding. Handles clearing automatically when a scene unloads
+    /// </summary>
     public static void Register(IEventBindings<T> binding)
     {
         HandleClearing();
-        if (bindings.TryGetValue(typeof(T), out IEventBindings<T> existingBinding))
-        {
-            existingBinding.OnEventNoArgs -= binding.OnEventNoArgsMethods;
-            existingBinding.OnEvent -= binding.EventArgsMethods;
-            
-            existingBinding.OnEventNoArgs += binding.OnEventNoArgsMethods;
-            existingBinding.OnEvent += binding.EventArgsMethods;
-        }
-        else bindings.Add(typeof(T), binding); 
+        bindings.Add(binding);
     }
 
+    /// <summary>
+    /// Clear all bindings manually
+    /// </summary>
     public static void DeRegisterAll()
     {
-        bindings.Remove(typeof(T));
+        bindings.Clear();
     }
 
+    /// <summary>
+    /// Remove an IEventBinding
+    /// </summary>
     public static void DeRegister(IEventBindings<T> binding)
     {
-        if (!bindings.TryGetValue(typeof(T), out IEventBindings<T> existingBinding)) return;
-        existingBinding.OnEventNoArgs -= binding.OnEventNoArgsMethods;
-        existingBinding.OnEvent -= binding.EventArgsMethods;
+        bindings.Remove(binding);
     }
 
+    /// <summary>
+    /// Raise all subscribed methods on an IEventBinding
+    /// </summary>
+    /// <param name="arg">Parameter for callbacks requiring input</param>
     public static void Raise(T arg)
     {
-        if (!bindings.TryGetValue(typeof(T), out IEventBindings<T> existingBinding)) return;
-        existingBinding.PublishOnEvent(arg);
-        existingBinding.PublishOnEventNoArgs();
+        foreach (IEventBindings<T> binding in bindings)
+        {
+            binding.PublishOnEvent(arg);
+            binding.PublishOnEventNoArgs();
+        }
     }
 
+    /// <summary>
+    /// Raise all subscribed methods on an IEventBinding which don't take parameters
+    /// </summary>
     public static void Raise()
     {
-        if (!bindings.TryGetValue(typeof(T), out IEventBindings<T> existingBinding)) return;
-        existingBinding.PublishOnEventNoArgs();
+        foreach (IEventBindings<T> binding in bindings)
+        {
+            binding.PublishOnEventNoArgs();
+        }
     }
     
     private static void HandleClearing()
     {
-        SceneManager.sceneLoaded -= ClearAllBindings;
-        SceneManager.sceneLoaded += ClearAllBindings;
+        SceneManager.sceneUnloaded -= ClearAllBindings;
+        SceneManager.sceneUnloaded += ClearAllBindings;
     }
 
-    private static void ClearAllBindings(Scene scene, LoadSceneMode mode)
+    private static void ClearAllBindings(Scene scene)
     {
         bindings.Clear();
     }
