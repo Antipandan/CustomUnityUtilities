@@ -2,7 +2,7 @@
     "name": "antipandan.CustomUnityUtilities.Editor",
     "rootNamespace": "",
     "references": [
-        ""
+        "antipandan.CustomUnityUtilities.Runtime"
     ],
     "includePlatforms": [
         "Editor"

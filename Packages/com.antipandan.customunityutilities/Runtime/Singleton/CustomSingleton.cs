@@ -2,10 +2,10 @@
 
 namespace CustomUtility.Singleton
 {
-    public class CustomSingleton<T> : CustomMonobehaviour where T : MonoBehaviour
+    public abstract class CustomSingleton<T> : CustomMonoBehaviour where T : MonoBehaviour
     {
         protected static T instance = null;
-
+        
         public static T Instance
         {
             get
@@ -23,15 +23,11 @@ namespace CustomUtility.Singleton
     
         private void CheckSingleton(bool destroySingleton = false)
         {
-            if (instance == null) instance = FindAnyObjectByType<T>();
+            if (instance == null && instance != this) instance = FindAnyObjectByType<T>();
             else
             {
-                if (instance == null) instance = CreateInstance();
-                else
-                {
-                    Debug.Log($"destroy singleton {typeof(T).Name}");
-                    Destroy(destroySingleton ? gameObject : instance);
-                }
+                Debug.Log($"destroy singleton {typeof(T).Name}");
+                Destroy(destroySingleton ? gameObject : instance);
             }
         }
 

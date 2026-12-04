@@ -34,13 +34,26 @@ namespace CustomUtility
             return new Vector2(localRand.RangeFloat(minVal.x, maxVal.x), localRand.RangeFloat(minVal.y, maxVal.y));
         }
 
+        /// <summary>
+        /// Randomizes values of a Vector2 via a reference
+        /// </summary>
+        /// <param name="currentVector">Vector2 to modify</param>
+        /// <param name="minVal">Minimum values</param>
+        /// <param name="maxVal">Maximum values</param>
+        /// <param name="rand">System.Random reference. Can be left null</param>
         public static void RandomizeVectorRef(this ref Vector2 currentVector, Vector2 minVal, Vector2 maxVal, Random rand = null)
         {
             Random localRand = rand ?? new Random();
             currentVector = new Vector2(localRand.RangeFloat(minVal.x, maxVal.x), localRand.RangeFloat(minVal.y, maxVal.y));
         }
 
-        public static Vector2 RotateAroundPoint(this Vector2 currentVector, Vector2 point, float angle = 0f)
+        /// <summary>
+        /// Rotated a Vector2 going from a point to the value provided by the Vector2.
+        /// </summary>
+        /// <param name="currentVector">Vector to rotate</param>
+        /// <param name="point">Point from where the Vector2 starts. Default is origin e.g (0,0)</param>
+        /// <param name="angle">By how many degrees should we rotate?</param>
+        public static Vector2 RotateAroundPoint(this Vector2 currentVector, Vector2 point = default, float angle = 0f)
         {
             // row major matrix
             Matrix2x2 rotationMatrix = new Matrix2x2(
@@ -51,6 +64,10 @@ namespace CustomUtility
             return rotatedDiff + point;
         }
 
+        /// <summary>
+        /// Create a Vector2 perpendicular to original Vector2
+        /// </summary>
+        /// <param name="lhs">Original Vector2</param>
         public static Vector2 Perpendicular(this Vector2 lhs)
         {
             return new Vector2(-lhs.y, lhs.x);
@@ -69,7 +86,12 @@ namespace CustomUtility
             return point - vector;
         }
 
-        public static Vector2 TripleCrossProduct(this Vector2 newVector, Vector3 oldVector)
+        /// <summary>
+        /// Performs the Vector triple product <see href="https://en.wikipedia.org/wiki/Triple_product"/>>
+        /// Takes the difference between newVector and oldVector + negating the newVector
+        /// to find how much the surface normal points towards the origin
+        /// </summary>
+        public static Vector2 VectorTripleProduct(this Vector2 newVector, Vector3 oldVector)
         {
             Vector3 difference = oldVector - (Vector3)newVector;
             Vector3 toOrigin = -newVector;
@@ -77,11 +99,16 @@ namespace CustomUtility
             return tripleCross;
         }
 
-        public static Vector2 TripleCrossProduct(this Vector2 v1, Vector2 v2, Vector2 v3)
+        /// <summary>
+        /// Performs the Vector triple product <see href="https://en.wikipedia.org/wiki/Triple_product"/>>
+        /// </summary>
+        /// <param name="v1">First Vector2</param>
+        /// <param name="v2">Second Vector2</param>
+        /// <param name="v3">third Vector</param>
+        /// <returns></returns>
+        public static Vector2 VectorTripleProduct(this Vector2 v1, Vector2 v2, Vector2 v3)
         {
             return Vector3.Cross(Vector3.Cross(v1, v2), v3);
         }
-        
-
     }
 }

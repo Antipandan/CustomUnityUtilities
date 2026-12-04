@@ -7,6 +7,9 @@ namespace BuildTest
 {
     public static class BuildCheck
     {
+        /// <summary>
+        /// Intended to be used when building from terminal. Hard coded to only work for windows64
+        /// </summary>
         public static void Build()
         {
             Debug.Log($"building!");

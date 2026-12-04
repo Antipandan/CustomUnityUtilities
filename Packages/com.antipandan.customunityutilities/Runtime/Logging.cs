@@ -541,7 +541,7 @@ namespace CustomUtility
         }
 
         /// <summary>
-        /// Handles quiting application is and logging message explaining what needs to be fixed vaguely.
+        /// Handles quiting application and logging message explaining what needs to be fixed vaguely.
         /// </summary>
         private static void HandleBuildFailures()
         {

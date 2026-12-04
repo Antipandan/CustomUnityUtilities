@@ -13,6 +13,6 @@ public class testDraw3D : MonoBehaviour
     private void OnEnable()
     {
         Debug.Log($"enable");
-        UnityEngine.Debug.Log(Testdrawbounds.Instance.name);
+        Debug.Log(Testdrawbounds.Instance.name);
     }
 }

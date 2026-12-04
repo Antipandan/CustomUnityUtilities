@@ -165,8 +165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6876cf50c68144439a01d1c3e9a9229e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Development::CustomUtility.Example
-  testInterface:
-    underlyingValue: {fileID: 33578561}
+  testRequireInterface:
+    underlyingValue: {fileID: 0}
 --- !u!114 &33578560
 MonoBehaviour:
   m_ObjectHideFlags: 0
