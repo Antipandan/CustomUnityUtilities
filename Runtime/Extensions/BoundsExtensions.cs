@@ -29,20 +29,20 @@ namespace CustomUtility
         /// Intended to be used in 2D projects
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        public static void DrawAABBOutlineGizmo2D(this Bounds bounds)
+        public static void DrawAABBOutlineGizmo2D(this Bounds bounds, Vector2 extraSize = default)
         {
             // First this method was inlined here, but it didn't make sense so now there are two of them???
-            DrawAABBOutlineGizmos2D(bounds);
+            DrawAABBOutlineGizmos2D(bounds, extraSize);
         }
 
         /// <summary>
         /// Used to draw the bounds of something as a gizmo. Use this method under event function OnGizmo...
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        public static void DrawAABBOutlineGizmo3D(this Bounds bounds)
+        public static void DrawAABBOutlineGizmo3D(this Bounds bounds, Vector3 extraSize = default)
         {
             // First this method was inlined here, but it didn't make sense so now there are two of them???
-            DrawAABBOutlineGizmos3D(bounds);
+            DrawAABBOutlineGizmos3D(bounds, extraSize);
         }
 
         /// <summary>
@@ -52,14 +52,14 @@ namespace CustomUtility
         /// </summary>
         /// <param name="bounds">Bounds to get front faces of</param>
         /// <returns>Front face of bounds</returns>
-        public static Vector3[] CreateFrontFacePositions(this Bounds bounds)
+        public static Vector3[] CreateFrontFacePositions(this Bounds bounds, Vector3 extraSize = default)
         {
-            Vector3 topRightBack = bounds.max;
-            Vector3 bottomLeftFront = bounds.min;
-
-            Vector3 bottomRightFront = new Vector3(topRightBack.x, bottomLeftFront.y, bottomLeftFront.z);
-            Vector3 topLeftFront = new Vector3(bottomLeftFront.x, topRightBack.y, bottomLeftFront.z);
-            Vector3 topRightFront = new Vector3(topRightBack.x, topRightBack.y, bottomLeftFront.z);
+            Vector3 scaledExtents = new Vector3(bounds.extents.x, bounds.extents.y, bounds.extents.z).MultiplyWith(extraSize);
+            
+            Vector3 bottomLeftFront = bounds.center - scaledExtents;
+            Vector3 topLeftFront = bounds.center + new Vector3(-scaledExtents.x, scaledExtents.y, -scaledExtents.z);
+            Vector3 topRightFront = bounds.center + new Vector3(scaledExtents.x, scaledExtents.y, -scaledExtents.z);
+            Vector3 bottomRightFront = bounds.center + new Vector3(scaledExtents.x, -scaledExtents.y, -scaledExtents.z);
             return new []{bottomLeftFront, topLeftFront, topRightFront, bottomRightFront};
         }
 
@@ -69,17 +69,20 @@ namespace CustomUtility
         /// <br/>2 - 3<br/>1 - 4. Values are converted to Vector2 for easier integration in 2D projects
         /// </summary>
         /// <param name="bounds">Bounds to get front faces of</param>
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1)
+        /// will double the dimensions on all axis. Value (0,0) is standard
+        /// and won't make the object be drawn bigger</param>
         /// <returns>Front face of bounds</returns>
-        public static Vector2[] CreateFrontFacePositions2D(this Bounds bounds)
+        public static Vector2[] CreateFrontFacePositions2D(this Bounds bounds, Vector2 extraSize = default)
         {
-            return Convert(bounds.CreateFrontFacePositions());
+            return Convert(bounds.CreateFrontFacePositions(extraSize));
 
             static Vector2[] Convert(Vector3[] positions)
             {
                 Vector2[] result = new Vector2[positions.Length];
                 for (int i = 0; i < positions.Length; i++)
                 {
-                    result[i] = new Vector2(positions[i].x, positions[i].z);
+                    result[i] = new Vector2(positions[i].x, positions[i].y);
                 }
 
                 return result;
@@ -96,14 +99,14 @@ namespace CustomUtility
         /// </summary>
         /// <param name="bounds">Bounds to get front faces of</param>
         /// <returns>Front face of bounds</returns>
-        public static Vector3[] CreateBackFacePositions(this Bounds bounds)
-        {
-            Vector3 topRightBack = bounds.max;
-            Vector3 bottomLeftFront = bounds.min;
+        public static Vector3[] CreateBackFacePositions(this Bounds bounds, Vector3 extraSize = default)
+        { 
+            Vector3 scaledExtents = new Vector3(bounds.extents.x, bounds.extents.y, bounds.extents.z).MultiplyWith(extraSize);
             
-            Vector3 bottomLeftBack = new Vector3(bottomLeftFront.x, bottomLeftFront.y, topRightBack.z);
-            Vector3 topLeftBack = new Vector3(bottomLeftFront.x, topRightBack.y, topRightBack.z);
-            Vector3 bottomRightBack = new Vector3(topRightBack.x, bottomLeftFront.y, topRightBack.z);
+            Vector3 bottomLeftBack = bounds.center + new Vector3(-scaledExtents.x, -scaledExtents.y, scaledExtents.z);
+            Vector3 topLeftBack = bounds.center + new Vector3(-scaledExtents.x, scaledExtents.y, scaledExtents.z);
+            Vector3 topRightBack = bounds.center + scaledExtents;
+            Vector3 bottomRightBack = bounds.center + new Vector3(scaledExtents.x, -scaledExtents.y, scaledExtents.z);
             
             return new []{bottomLeftBack, topLeftBack, topRightBack, bottomRightBack};
         }
@@ -113,9 +116,12 @@ namespace CustomUtility
         /// Intended to be used in 2D projects
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        public static void DrawAABBOutlineGizmos2D(Bounds bounds)
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1,1)
+        /// will double the dimensions on all axis. Value (0,0,0) is standard
+        /// and won't make the object be drawn bigger</param>
+        public static void DrawAABBOutlineGizmos2D(Bounds bounds, Vector2 extraSize = default)
         {
-            Vector2[] frontFacePositions = bounds.CreateFrontFacePositions2D();
+            Vector2[] frontFacePositions = bounds.CreateFrontFacePositions2D(extraSize);
             Vector2 bottomLeft = frontFacePositions[(int)frontFaceIndices.bottomLeftFront];
             Vector2 topRight = frontFacePositions[(int)frontFaceIndices.topRightFront];
             Vector2 topLeft = frontFacePositions[(int)frontFaceIndices.topLeftFront];
@@ -131,10 +137,13 @@ namespace CustomUtility
         /// Used to draw the bounds of something as a gizmo. Use this method under event function OnGizmo...
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        public static void DrawAABBOutlineGizmos3D(Bounds bounds)
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1,1)
+        /// will double the dimensions on all axis. Value (0,0,0) is standard
+        /// and won't make the object be drawn bigger</param>
+        public static void DrawAABBOutlineGizmos3D(Bounds bounds, Vector3 extraSize = default)
         {
-            Vector3[] frontFacePositions = bounds.CreateFrontFacePositions();
-            Vector3[] backFacePositions = bounds.CreateBackFacePositions();
+            Vector3[] frontFacePositions = bounds.CreateFrontFacePositions(extraSize);
+            Vector3[] backFacePositions = bounds.CreateBackFacePositions(extraSize);
             
             Vector3 bottomLeftFront = frontFacePositions[(int)frontFaceIndices.bottomLeftFront];
             Vector3 topRightBack = backFacePositions[(int)BackFaceIndices.TopRightBack];
