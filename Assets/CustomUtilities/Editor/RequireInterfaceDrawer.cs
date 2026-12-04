@@ -5,6 +5,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using CustomUtility;
+using UnityEditor.Rendering;
 using Object = UnityEngine.Object;
 
 namespace CustomUtility.Editor
@@ -16,30 +17,47 @@ namespace CustomUtility.Editor
     {
         // cant think of a good way of getting the name of the member variable from the class so hardcoding it
         const string UnderlyingValueFieldName = "underlyingValue";
-
+        private static GUIStyle labelStyle = new GUIStyle(EditorStyles.label);
+        private const int defaultFieldOffsetX = 18;
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             SerializedProperty underlyingProperty = property.FindPropertyRelative(UnderlyingValueFieldName);
-            InterfaceArgs args = GetArguments(fieldInfo);
+            InterfaceArgs genericArgs = GetArguments(fieldInfo);
 
             EditorGUI.BeginProperty(position, label, property);
 
             Object assignedObject = EditorGUI.ObjectField(position, label, underlyingProperty.objectReferenceValue,
-                args.ObjectType, true);
+                genericArgs.ObjectType, true);
+
+            if (Event.current.type == EventType.Repaint)
+            {
+                if (genericArgs.InterfaceType != null)
+                {
+                    Rect contentRect = position;
+                    GUIContent content = EditorGUIUtility.TrTextContent($"{genericArgs.InterfaceType.Name}");
+                    Vector2 size = labelStyle.CalcSize(content);
+                    labelStyle.alignment = TextAnchor.MiddleRight;
+                    contentRect.width = size.x;
+                    contentRect.x += position.width - contentRect.width - defaultFieldOffsetX - 3f;
+                    labelStyle.Draw(contentRect, content, GUIUtility.GetControlID(FocusType.Passive));
+                }
+            }
 
             if (assignedObject != null)
             {
                 Object obj = null;
 
-                if (assignedObject is GameObject gameObject) obj = gameObject.GetComponent(args.InterfaceType);
-                else if (args.InterfaceType.IsAssignableFrom(assignedObject.GetType())) obj = assignedObject;
-                
-                if (obj != null) ValidateAndAssignObject(underlyingProperty, obj, obj.name, args.InterfaceType.Name);
+                if (assignedObject is GameObject gameObject) obj = gameObject.GetComponent(genericArgs.InterfaceType);
+                else if (genericArgs.InterfaceType!.IsAssignableFrom(assignedObject.GetType())) obj = assignedObject;
+                if (obj != null)
+                {
+                    ValidateAndAssignObject(underlyingProperty, obj, obj.name, genericArgs.InterfaceType!.Name);
+                }
                 else
                 {
                     string message =
-                        $"Assigned object does not implement required interface '{args.InterfaceType.Name}'.";
-                    Logging.LogRegularStringMessage(message, ErrorSeverity.Warning);
+                        $"Assigned object does not implement required interface '{genericArgs.InterfaceType!.Name}'.";
+                    Logging.LogRegularStringMessage(message, ErrorSeverity.Error);
                     underlyingProperty.objectReferenceValue = null;
                 }
             }
@@ -66,7 +84,7 @@ namespace CustomUtility.Editor
             objType = intfType = null;
 
             if (type == null) return false;
-            if (type.IsGenericType != true) return false;
+            if (!type.IsGenericType) return false;
 
             var genericType = type.GetGenericTypeDefinition();
             if (genericType == typeof(RequireInterface<>)) type = type.BaseType;
@@ -103,7 +121,7 @@ namespace CustomUtility.Editor
             }
             else
             {
-                var message = interfaceName != null
+                string message = interfaceName != null
                     ? $"GameObject '{componentNameOrType}'"
                     : "assigned object";
 
@@ -115,19 +133,36 @@ namespace CustomUtility.Editor
         }
     }
 
-    internal struct InterfaceArgs
+    internal readonly struct InterfaceArgs
     {
-        public readonly Type ObjectType;
-        public readonly Type InterfaceType;
+        private readonly Type objectType;
+        private readonly Type interfaceType;
 
         public InterfaceArgs(Type objectType, Type interfaceType)
         {
-            Debug.Assert(typeof(Object).IsAssignableFrom(objectType),
-                $"{nameof(objectType)} needs to be of Type {typeof(Object)}.");
-            Debug.Assert(interfaceType.IsInterface, $"{nameof(interfaceType)} needs to be an interface.");
+            if (!typeof(Object).IsAssignableFrom(objectType))
+            {
+                Logging.LogRegularStringMessage(
+                    $"{nameof(objectType)} needs to be of Type {typeof(Object)}. Current type is {objectType}.", ErrorSeverity.Error);
+            }
+            if (!interfaceType.IsInterface)
+            {
+                Logging.LogRegularStringMessage(
+                    $"{nameof(interfaceType)} needs to be an interface. Current type is: {interfaceType}", ErrorSeverity.Warning);
+            }
 
-            ObjectType = objectType;
-            InterfaceType = interfaceType;
+            this.objectType = objectType;
+            this.interfaceType = interfaceType;
+        }
+        
+        public Type ObjectType
+        {
+            get => objectType;
+        }
+
+        public Type InterfaceType
+        {
+            get => interfaceType;
         }
     }
 }
