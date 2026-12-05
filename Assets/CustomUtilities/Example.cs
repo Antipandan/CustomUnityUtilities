@@ -6,8 +6,7 @@ namespace CustomUtility
 {
     public class Example : MonoBehaviour
     {
-        [SerializeField] RequireInterface<ITest, MonoBehaviour> testRequireInterface;
-
+        private RequireInterface<ITest, MonoBehaviour> testRequireInterface;
         private void OnEnable()
         {
             testRequireInterface.Value.Test();
