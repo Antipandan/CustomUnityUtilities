@@ -3,7 +3,7 @@ using CustomUtility;
 using UnityEditor;
 using UnityEngine;
 
-namespace CustomUtilities.Editor
+namespace CustomUtility.Editor
 {
     [CustomPropertyDrawer(typeof(MinMax))]
     public class MinMaxPropertyDrawer : PropertyDrawer
@@ -49,10 +49,10 @@ namespace CustomUtilities.Editor
             float y = yProp.floatValue;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(label, GUILayout.Width(position.width / 2f));
-            x = EditorGUILayout.FloatField(x, GUILayout.Width(40f));
+            x = EditorGUILayout.FloatField(x, GUILayout.Width(40f), GUILayout.MinWidth(30f));
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.MinMaxSlider(ref x, ref y, min, max);
-            y = EditorGUILayout.FloatField(y, GUILayout.Width(40f));
+            y = EditorGUILayout.FloatField(y, GUILayout.Width(40f), GUILayout.MinWidth(30f));
             EditorGUILayout.EndHorizontal();
             if (EditorGUI.EndChangeCheck())
             {
