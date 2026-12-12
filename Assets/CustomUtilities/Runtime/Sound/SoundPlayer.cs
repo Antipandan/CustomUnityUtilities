@@ -38,42 +38,47 @@ namespace CustomUtility
 
         protected override void Awake()
         {
+            Debug.Log($"soundPlayer awake!");
             base.Awake();
             AudioClip = audioClip;
-            DefaultConfiguration();
         }
 
         protected override void CheckReferences()
         {
-            base.CheckReferences();
             ReferenceValidator.CheckComponentForNull(ref source, gameObject, nameof(source));
         }
+        
 
-        public void DefaultConfiguration()
+        public SoundPlayer DefaultConfiguration()
         {
             source.playOnAwake = false;
             gameObject.name = "SoundPlayer";
             source.pitch = 1f;
             source.volume = 1f;
+            extraPlayTime = 0f;
             source.loop = false;
+            return this;
+        }
+
+        public SoundPlayer SetSound(AudioClip clip)
+        {
+            AudioClip = clip;
+            return this;
         }
 
         public void PlaySound(AudioClip clip)
         {
-            StartCoroutine(InternalPlaySound(clip));
+            if (clip == null) return;
+            AudioClip = clip;
+            soundPlayerCoroutine = StartCoroutine(InternalPlaySound());
         }
 
-        private IEnumerator InternalPlaySound(AudioClip clip)
+        private IEnumerator InternalPlaySound()
         {
-            if (soundPlayerCoroutine != null)
-            {
-                StopCoroutine(soundPlayerCoroutine);
-                soundPlayerCoroutine = null;
-                yield break;
-            }
+            if (soundPlayerCoroutine != null) StopCoroutine(soundPlayerCoroutine);
             // Assume that source will always not be null since there is a requireComponent attribute on this class. Might be dumb!
             source!.Play();
-            yield return new WaitForSeconds(clip.length + ExtraPlayTimeSeconds);
+            yield return new WaitForSeconds(audioClip.length + ExtraPlayTimeSeconds);
             ReturnToPool();
         }
 
@@ -82,13 +87,14 @@ namespace CustomUtility
             if (soundPlayerCoroutine == null) return;
             StopCoroutine(soundPlayerCoroutine);
             soundPlayerCoroutine = null;
+            source.Stop();
             ReturnToPool();
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ReturnToPool()
         {
-            SoundPlayerManager.Instance.ReturnToPool(this);
+            SoundManager.Instance.ReturnToPool(this);
         }
 
         public void RandomizeValues(Random random)
@@ -109,6 +115,20 @@ namespace CustomUtility
             if (!skipNullCheck && source == null) return;
             source.pitch = random.RangeFloat(pitchRange.x, pitchRange.y);
         }
-        
+
+        public void OnGetObject()
+        {
+            IPoolable<SoundPlayer>.DefaultOnGetObject(this);
+        }
+
+        public void OnReleaseObject()
+        {
+            IPoolable<SoundPlayer>.DefaultOnReleaseObject(this);
+        }
+
+        public void OnDestroyObject()
+        {
+            IPoolable<SoundPlayer>.DefaultOnDestroyObject(this);
+        }
     }
 }

@@ -6,13 +6,21 @@ using Random = System.Random;
 public class testAudio : MonoBehaviour
 {
     [SerializeField] private AudioClip clip;
+    private SoundPlayer player;
     private void OnEnable()
     {
-        SoundPlayer player = SoundPlayerManager.Instance.GetFromPool();
+        player = SoundManager.Instance.GetFromPool();
         if (player != null && clip != null)
         {
-            player.RandomizeValues(new Random());
-            player.PlaySound(clip);
+            player.DefaultConfiguration().PlaySound(clip);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (player != null)
+        {
+            player.StopPlaySound();
         }
     }
 }
