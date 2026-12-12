@@ -180,7 +180,6 @@ namespace CustomUtility
             if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
             Logging.LogNullReferenceError(componentName, severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
-
         }
 
         /// <summary>

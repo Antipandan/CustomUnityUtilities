@@ -8,7 +8,7 @@ namespace CustomUtility
 {
     public abstract class SingletonObjectPool<T> : CustomSingleton<SingletonObjectPool<T>> where T : Component, IPoolable<Component>
     {
-        [SerializeField] [Min(2)] protected int maxCount = 1000;
+        [SerializeField] [Min(2)] protected int maxCount = 100;
         [SerializeField] [Min(1)] protected int initialCapacity = 30;
         [Header("Optional")]
         [SerializeField] protected UnityEvent<T> OnTakeFromPool = new UnityEvent<T>();
@@ -83,6 +83,7 @@ namespace CustomUtility
             obj.transform.SetParent(this.gameObject.transform);
             T item = obj.AddComponent<T>();
             item.ZeroValues();
+            item.OnReleaseObject();
         }
 
         protected virtual void OnGetObject(T obj)
