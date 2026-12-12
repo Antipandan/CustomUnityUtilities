@@ -1,43 +1,40 @@
 ﻿using System.Runtime.CompilerServices;
 using UnityEngine;
-
-namespace CustomUtility.Singleton
+using CustomUtility;
+public abstract class CustomSingleton<T> : CustomMonoBehaviour where T : CustomSingleton<T>
 {
-    public abstract class CustomSingleton<T> : CustomMonoBehaviour where T : CustomSingleton<T>
-    {
-        protected static T instance = null;
+    protected static T instance = null;
         
-        public static T Instance
+    public static T Instance
+    {
+        get
         {
-            get
+            // ReSharper disable once InvertIf
+            if (instance == null)
             {
-                // ReSharper disable once InvertIf
-                if (instance == null)
-                {
-                    instance = FindAnyObjectByType<T>(findObjectsInactive: FindObjectsInactive.Include);
-                    if (instance == null) instance = CreateInstance();
-                }
-
-                return instance;
+                instance = FindAnyObjectByType<T>(findObjectsInactive: FindObjectsInactive.Include);
+                if (instance == null) instance = CreateInstance();
             }
-        }
 
-        protected override void Awake()
-        {
-            base.Awake();
-            if (instance != null && instance != this) Destroy(gameObject);
+            return instance;
         }
+    }
 
-        private static T CreateInstance()
-        {
-            T singleton = new GameObject().AddComponent<T>();
-            singleton.name = singleton.ToString();
-            return singleton;
-        }
+    protected override void Awake()
+    {
+        base.Awake();
+        if (instance != null && instance != this) Destroy(gameObject);
+    }
 
-        public override string ToString()
-        {
-            return $"Singleton {typeof(T).Name} Auto Generated";
-        }
+    private static T CreateInstance()
+    {
+        T singleton = new GameObject().AddComponent<T>();
+        singleton.name = singleton.ToString();
+        return singleton;
+    }
+
+    public override string ToString()
+    {
+        return $"Singleton {typeof(T).Name} Auto Generated";
     }
 }

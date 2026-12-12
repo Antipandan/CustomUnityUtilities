@@ -1,6 +1,5 @@
 using System;
 using CustomUtility;
-using CustomUtility.Singleton;
 using UnityEngine;
 
 public class Testdrawbounds : CustomSingleton<Testdrawbounds>

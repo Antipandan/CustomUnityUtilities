@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
+// https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern
 public abstract class Singleton<T> : MonoBehaviour where T : Singleton<T>
 {
     protected static T instance = null;

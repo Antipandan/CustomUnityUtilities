@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using CustomUtility.Singleton;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Pool;

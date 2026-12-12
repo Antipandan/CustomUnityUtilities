@@ -1,7 +1,4 @@
-﻿namespace CustomUtilities
+﻿public interface ITest
 {
-    public interface ITest
-    {
-        public void Test();
-    }
+    public void Test();
 }

@@ -1,9 +1,6 @@
 ﻿using UnityEngine;
 
-namespace CustomUtilities
+public class nonInterface : MonoBehaviour
 {
-    public class nonInterface : MonoBehaviour
-    {
         
-    }
 }
