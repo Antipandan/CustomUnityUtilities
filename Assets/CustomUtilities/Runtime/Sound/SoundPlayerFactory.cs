@@ -2,13 +2,19 @@
 
 namespace CustomUtility
 {
-    public sealed class SoundPlayerFactory
+    public sealed class SoundPlayerFactory : Singleton<SoundPlayerFactory>
     {
-        public ISoundPlayer CreateSoundPlayer(AudioClip audioClip = null)
+        public SoundPlayer CreateSoundPlayer(AudioClip audioClip)
         {
-            SoundPlayer soundPlayer = Object.Instantiate(new GameObject().AddComponent<SoundPlayer>());
+            SoundPlayer soundPlayer = CreateEmptySoundPlayer();
             soundPlayer.AudioClip = audioClip;
             return soundPlayer;
+        }
+
+        public SoundPlayer CreateEmptySoundPlayer()
+        {
+            SoundPlayer player = Instantiate(new GameObject()).AddComponent<SoundPlayer>();
+            return player;
         }
     }
 }

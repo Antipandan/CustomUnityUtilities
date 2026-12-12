@@ -15,7 +15,7 @@ namespace CustomUtility.Editor
         {
             MinMax underlyingAttribute = (MinMax)attribute; 
             EditorGUI.BeginProperty(position, label, property);
-            SanityCheck(position, property, underlyingAttribute);
+            SanityCheck(position, underlyingAttribute);
             switch (property.propertyType)
             {
                 case SerializedPropertyType.Vector2:
@@ -30,13 +30,12 @@ namespace CustomUtility.Editor
             EditorGUI.EndProperty();
         }
 
-        private void SanityCheck(Rect position, SerializedProperty property, MinMax underlyingAttribute)
+        private void SanityCheck(Rect position, MinMax underlyingAttribute)
         {
             if (underlyingAttribute == null)
             {
                 EditorGUI.LabelField(position, "unable to find required attribute!");
             }
-
         }
 
         private void HandleFloatCase(GUIContent label, Rect position, SerializedProperty property, MinMax underlyingAttribute)
@@ -49,8 +48,8 @@ namespace CustomUtility.Editor
             float y = yProp.floatValue;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(label, GUILayout.Width(position.width / 2f));
-            x = EditorGUILayout.FloatField(x, GUILayout.Width(40f), GUILayout.MinWidth(30f));
             EditorGUI.BeginChangeCheck();
+            x = EditorGUILayout.FloatField(x, GUILayout.Width(40f), GUILayout.MinWidth(30f));
             EditorGUILayout.MinMaxSlider(ref x, ref y, min, max);
             y = EditorGUILayout.FloatField(y, GUILayout.Width(40f), GUILayout.MinWidth(30f));
             EditorGUILayout.EndHorizontal();

@@ -1,8 +1,6 @@
 ﻿using System;
 using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Random = System.Random;
 
 namespace CustomUtility.Editor
@@ -13,10 +11,10 @@ namespace CustomUtility.Editor
         private bool randomizeValues = false;
         private SoundPlayer player;
         private Random rand = new Random();
-        SerializedProperty volumeRangeProperty;
-        SerializedProperty pitchRangeProperty;
-        SerializedProperty audioSourceProperty;
-        SerializedProperty extraPlayTimeProperty;
+        private SerializedProperty volumeRangeProperty;
+        private SerializedProperty pitchRangeProperty;
+        private SerializedProperty audioSourceProperty;
+        private SerializedProperty extraPlayTimeProperty;
         
 
         private void OnEnable()
@@ -31,6 +29,12 @@ namespace CustomUtility.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
+            // https://discussions.unity.com/t/how-to-show-the-standard-script-line-with-a-custom-editor/170088/3
+            using (new EditorGUI.DisabledScope(true))
+            {
+                MonoScript script = MonoScript.FromMonoBehaviour((MonoBehaviour)target);
+                EditorGUILayout.ObjectField("Script", script, typeof(MonoScript), false);
+            }
             EditorGUILayout.ObjectField(audioSourceProperty);
             EditorGUILayout.BeginHorizontal();
                 EditorGUILayout.PropertyField(extraPlayTimeProperty);
@@ -47,11 +51,6 @@ namespace CustomUtility.Editor
             EditorGUILayout.EndFoldoutHeaderGroup();
             
             serializedObject.ApplyModifiedProperties();
-        }
-
-        private float ClampExtraPlayTime(float value)
-        {
-            return Mathf.Clamp(value, 0f, 9999999f);
         }
         
     }

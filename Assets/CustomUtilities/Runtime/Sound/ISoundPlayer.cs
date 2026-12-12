@@ -26,5 +26,19 @@ namespace CustomUtility
             }
         }
         
+        public static SoundPlayer CreateEmptySoundPlayer()
+        {
+            SoundPlayer soundPlayer = new GameObject().AddComponent<SoundPlayer>();
+            soundPlayer.gameObject.SetActive(false);
+            return soundPlayer;
+        }
+
+        public static SoundPlayer CreateSoundPlayer(AudioClip audioClip)
+        {
+            SoundPlayer player = CreateEmptySoundPlayer();
+            player.AudioClip = audioClip;
+            return player;
+        }
+
     }
 }

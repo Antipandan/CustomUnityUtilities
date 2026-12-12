@@ -1,8 +1,9 @@
-﻿using UnityEngine;
+﻿using System.Runtime.CompilerServices;
+using UnityEngine;
 
 namespace CustomUtility.Singleton
 {
-    public abstract class CustomSingleton<T> : CustomMonoBehaviour where T : MonoBehaviour
+    public abstract class CustomSingleton<T> : CustomMonoBehaviour where T : CustomSingleton<T>
     {
         protected static T instance = null;
         
@@ -10,7 +11,13 @@ namespace CustomUtility.Singleton
         {
             get
             {
-                if (instance == null) instance = CreateInstance();
+                // ReSharper disable once InvertIf
+                if (instance == null)
+                {
+                    instance = FindAnyObjectByType<T>(findObjectsInactive: FindObjectsInactive.Include);
+                    if (instance == null) instance = CreateInstance();
+                }
+
                 return instance;
             }
         }
@@ -18,17 +25,7 @@ namespace CustomUtility.Singleton
         protected override void Awake()
         {
             base.Awake();
-            CheckSingleton();
-        }
-    
-        private void CheckSingleton(bool destroySingleton = false)
-        {
-            if (instance == null && instance != this) instance = FindAnyObjectByType<T>();
-            else
-            {
-                Debug.Log($"destroy singleton {typeof(T).Name}");
-                Destroy(destroySingleton ? gameObject : instance);
-            }
+            if (instance != null && instance != this) Destroy(gameObject);
         }
 
         private static T CreateInstance()
