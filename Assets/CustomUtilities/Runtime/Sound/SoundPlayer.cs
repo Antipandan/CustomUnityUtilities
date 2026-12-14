@@ -59,6 +59,12 @@ namespace CustomUtility
             return this;
         }
 
+        public SoundPlayer WithParent(Transform parent = null)
+        {
+            this.transform.SetParent(parent);
+            return this;
+        }
+
         public SoundPlayer SetSound(AudioClip clip)
         {
             AudioClip = clip;
@@ -164,7 +170,7 @@ namespace CustomUtility
             static void CopySoundPlayerComponent(SoundPlayer sourcePlayer, SoundPlayer targetPlayer)
             {
                 sourcePlayer.source = targetPlayer.source;
-                sourcePlayer.extraPlayTime = sourcePlayer.extraPlayTime;
+                sourcePlayer.extraPlayTime = targetPlayer.extraPlayTime;
                 sourcePlayer.volumeRange = targetPlayer.volumeRange;
                 sourcePlayer.pitchRange = targetPlayer.pitchRange;
             }

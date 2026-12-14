@@ -19,17 +19,17 @@ namespace CustomUtility.CopyComponent
 
         private static void CopyPosition(this Transform source, Transform target)
         {
-            target.position = source.position;
+            source.position = target.position;
         }
 
         private static void CopyRotation(this Transform source, Transform target)
         {
-            target.rotation = source.rotation;
+            source.rotation = target.rotation;
         }
 
         private static void CopyScale(this Transform source, Transform target)
         {
-            target.localScale = source.localScale;
+            source.localScale = target.localScale;
         }
     }
 }

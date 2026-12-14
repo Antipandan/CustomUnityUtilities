@@ -31,8 +31,6 @@ namespace CustomUtility
             InitializePool();
         }
         
-        protected abstract void CopyItems(T target, T source);
-
         private void InitializePool()
         {
             Reallocate(initialCapacity);
@@ -84,6 +82,7 @@ namespace CustomUtility
         public virtual void ReturnToPool(T poolableObject)
         {
             PoolableObjects.Release(poolableObject);
+            poolableObject.gameObject.transform.SetParent(this.gameObject.transform);
         }
 
         public virtual T GetFromPool()
