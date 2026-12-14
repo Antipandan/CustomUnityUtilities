@@ -92,7 +92,7 @@ namespace CustomUtility
             string componentName, ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true,
             bool preventPlay = false, Action extraFunctionality = null) where TComponent : Component
         {
-            component ??= gameObject.GetComponent<TComponent>();
+            if (gameObject != null && component == null) component = gameObject.GetComponent<TComponent>();
             if (component != null) return;
             if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
             extraFunctionality?.Invoke();
@@ -129,7 +129,7 @@ namespace CustomUtility
         public static void CheckComponentForNull<TComponent>(ref TComponent component, out bool wasNull, GameObject gameObject = null,
             string componentName = nameof(Component), ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TComponent : Component
         {
-            component ??= gameObject?.GetComponent<TComponent>();
+            if (gameObject != null && component == null) component = gameObject.GetComponent<TComponent>();
             if (component == null)
             {
                 if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
@@ -153,7 +153,7 @@ namespace CustomUtility
         public static void CheckComponentForNullChild<TComponent>(ref TComponent component, [NotNull] GameObject gameObject,
             ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true, bool preventPlay = false) where TComponent : Component
         {
-            component ??= gameObject.GetComponentInChildren<TComponent>();
+            if (component == null) component = gameObject.GetComponentInChildren<TComponent>();
             if (component != null) return;
             if (logResult) Logging.LogNullReferenceError(nameof(component), severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
@@ -175,12 +175,11 @@ namespace CustomUtility
             string componentName, ErrorSeverity severity = ErrorSeverity.Error, bool logResult = true,
             bool preventPlay = false) where TComponent : Component
         {
-            component ??= gameObject.GetComponentInChildren<TComponent>();
+            if (gameObject != null && component == null) component = gameObject.GetComponentInChildren<TComponent>();
             if (component != null) return;
             if (logResult) Logging.LogNullReferenceError(componentName, severity, gameObject);
             Logging.LogNullReferenceError(componentName, severity, gameObject);
             if (preventPlay) ErrorHandling.ExitPlayModeProperly();
-
         }
 
         /// <summary>
