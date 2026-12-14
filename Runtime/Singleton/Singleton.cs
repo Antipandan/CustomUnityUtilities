@@ -1,7 +1,8 @@
 ﻿using System;
 using UnityEngine;
 
-public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
+// https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern
+public abstract class Singleton<T> : MonoBehaviour where T : Singleton<T>
 {
     protected static T instance = null;
 
@@ -9,24 +10,20 @@ public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
     {
         get
         {
-            if (instance == null) instance = CreateInstance();
+            // ReSharper disable once InvertIf
+            if (instance == null)
+            {
+                instance = FindAnyObjectByType<T>(findObjectsInactive: FindObjectsInactive.Include);
+                if (instance == null) instance = CreateInstance();
+            }
+
             return instance;
         }
     }
 
     protected virtual void Awake()
     {
-        CheckSingleton();
-    }
-    
-    private void CheckSingleton(bool destroySingleton = false)
-    {
-        if (instance == null) instance = FindAnyObjectByType<T>();
-        else
-        {
-            Debug.Log($"destroy singleton {typeof(T).Name}");
-            Destroy(destroySingleton ? gameObject : instance);
-        }
+        if (instance != null && instance != this) Destroy(gameObject);
     }
 
     private static T CreateInstance()
