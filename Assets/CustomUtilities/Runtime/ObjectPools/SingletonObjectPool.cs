@@ -30,60 +30,22 @@ namespace CustomUtility
             base.Awake();
             InitializePool();
         }
+        
+        protected abstract void CopyItems(T target, T source);
 
         private void InitializePool()
         {
-            T[] items = FindObjectsByType<T>(sortMode: FindObjectsSortMode.None);
-            Reallocate(Math.Max(items.Length, initialCapacity));
-            if (items.Length == 0) MakeNewItems(initialCapacity);
-            else if (items.Length > maxCount)
-            {
-                AssignExistingItems(maxCount, items);
-                DeleteExtraItems(items.Length - maxCount, items);
-            }
-            else if (items.Length > 0 && items.Length <= initialCapacity)
-            {
-                int missingItems = initialCapacity - items.Length;
-                AssignExistingItems(items.Length, items);
-                MakeNewItems(missingItems);
-            }
-            return;
-            
-            void MakeNewItems(int nrNewItems)
-            {
-                for (int _ = 0; _ < nrNewItems; _++)
-                {
-                    HandleMakingNewItems();         
-                }
-            }
-
-            void AssignExistingItems(int nrItems, T[] existingItems)
-            {
-                Debug.Log($"assign existing items");
-                for (int i = 0; i < nrItems; i++)
-                {
-                    T currentItem = existingItems[i];
-                    currentItem.transform.SetParent(this.gameObject.transform);
-                    currentItem.OnReleaseObject();
-                }
-            }
-
-            void DeleteExtraItems(int itemsToDelete, T[] extraItems)
-            {
-                for (int i = 0; i < itemsToDelete; i++)
-                {
-                    Destroy(extraItems[extraItems.Length - 1 - i].gameObject);
-                }
-            }
+            Reallocate(initialCapacity);
+            WarmupPool(initialCapacity);
         }
 
-        private void HandleMakingNewItems()
+        private void WarmupPool(int capacity)
         {
-            GameObject obj = new GameObject($"GameObjectPool_{typeof(T).Name}");
-            obj.transform.SetParent(this.gameObject.transform);
-            T item = obj.AddComponent<T>();
-            item.ZeroValues();
-            item.OnReleaseObject();
+            T[] spunupItems = GetFromPool(capacity);
+            for (int i = 0; i < capacity; i++)
+            {
+                poolableObjects.Release(spunupItems[i]);
+            }
         }
 
         protected virtual void OnGetObject(T obj)
@@ -131,9 +93,8 @@ namespace CustomUtility
 
         public virtual T[] GetFromPool(int count)
         {
-            int length = Math.Min(count, PoolableObjects.CountAll);
-            T[] items = new T[length];
-            for (int i = 0; i < length; i++)
+            T[] items = new T[count];
+            for (int i = 0; i < count; i++)
             {
                 items[i] = PoolableObjects.Get();
             }

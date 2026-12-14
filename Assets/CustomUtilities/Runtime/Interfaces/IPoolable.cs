@@ -11,7 +11,7 @@ namespace CustomUtility
         public void OnReleaseObject();
 
         public void OnDestroyObject();
-
+        
         public void ZeroValues()
         {
             Logging.LogRegularStringMessage($"Method: {nameof(ZeroValues)} should be overriden");

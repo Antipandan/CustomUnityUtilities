@@ -1,12 +1,13 @@
 ﻿using System.Collections;
 using System.Runtime.CompilerServices;
+using CustomUtility.CopyComponent;
 using JetBrains.Annotations;
 using UnityEngine;
 using Random = System.Random;
 namespace CustomUtility
 {
     [RequireComponent(typeof(AudioSource))]
-    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>
+    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>, ICustomCopy<SoundPlayer>
     {
         [SerializeField] private AudioClip audioClip;
         [SerializeField] [Range(0f, 999999f)] [Tooltip("Time in milliseconds")] private float extraPlayTime = 0f;
@@ -38,9 +39,9 @@ namespace CustomUtility
 
         protected override void Awake()
         {
-            Debug.Log($"soundPlayer awake!");
             base.Awake();
             AudioClip = audioClip;
+            DefaultConfiguration();
         }
 
         protected override void CheckReferences()
@@ -48,11 +49,9 @@ namespace CustomUtility
             ReferenceValidator.CheckComponentForNull(ref source, gameObject, nameof(source));
         }
         
-
         public SoundPlayer DefaultConfiguration()
         {
             source.playOnAwake = false;
-            gameObject.name = "SoundPlayer";
             source.pitch = 1f;
             source.volume = 1f;
             extraPlayTime = 0f;
@@ -129,6 +128,46 @@ namespace CustomUtility
         public void OnDestroyObject()
         {
             IPoolable<SoundPlayer>.DefaultOnDestroyObject(this);
+        }
+
+        public void CopyComponent(SoundPlayer target)
+        {
+            CopyAudioSourceComponent(this.source, target.source);
+            target.transform.CopyTransform(transform);
+            CopySoundPlayerComponent(this, target);
+            return;
+
+            static void CopyAudioSourceComponent(AudioSource audioSource, AudioSource target)
+            {
+                audioSource.clip = target.clip;
+                audioSource.outputAudioMixerGroup = target.outputAudioMixerGroup;
+                audioSource.mute = target.mute;
+                audioSource.bypassEffects = target.bypassEffects;
+                audioSource.bypassListenerEffects = target.bypassListenerEffects;
+                audioSource.bypassReverbZones = target.bypassReverbZones;
+                audioSource.playOnAwake = target.playOnAwake;
+                audioSource.loop = target.loop;
+                audioSource.priority = target.priority;
+                audioSource.volume = target.volume;
+                audioSource.pitch = target.pitch;
+                audioSource.panStereo = target.panStereo;
+                audioSource.spatialBlend = target.spatialBlend;
+                audioSource.reverbZoneMix = target.reverbZoneMix;
+                audioSource.rolloffMode = target.rolloffMode;
+                audioSource.dopplerLevel = target.dopplerLevel;
+                audioSource.spread = target.spread;
+                audioSource.minDistance = target.minDistance;
+                audioSource.maxDistance = target.maxDistance;
+                audioSource.gamepadSpeakerOutputType = target.gamepadSpeakerOutputType;
+            }
+
+            static void CopySoundPlayerComponent(SoundPlayer sourcePlayer, SoundPlayer targetPlayer)
+            {
+                sourcePlayer.source = targetPlayer.source;
+                sourcePlayer.extraPlayTime = sourcePlayer.extraPlayTime;
+                sourcePlayer.volumeRange = targetPlayer.volumeRange;
+                sourcePlayer.pitchRange = targetPlayer.pitchRange;
+            }
         }
     }
 }
