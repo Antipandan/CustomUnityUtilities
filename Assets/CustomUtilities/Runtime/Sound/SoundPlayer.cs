@@ -7,7 +7,7 @@ using Random = System.Random;
 namespace CustomUtility
 {
     [RequireComponent(typeof(AudioSource))]
-    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>, ICustomCopy<SoundPlayer>
+    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>, ICustomCopy<SoundPlayer>, IObjectBuilder<SoundPlayer>
     {
         [SerializeField] private AudioClip audioClip;
         [SerializeField] [Range(0f, 999999f)] [Tooltip("Time in milliseconds")] private float extraPlayTime = 0f;
@@ -15,6 +15,12 @@ namespace CustomUtility
         [SerializeField] [MinMax(-3f, 3f)] private Vector2 pitchRange = new Vector2(-3f, 3f);
         [SerializeField] [HideInInspector] private AudioSource source;
         private Coroutine soundPlayerCoroutine = null;
+
+        public SoundPlayer BuilderObject
+        {
+            get => this;
+        }
+
         public AudioClip AudioClip
         {
             get => audioClip == null ? null : audioClip;
@@ -56,12 +62,6 @@ namespace CustomUtility
             source.volume = 1f;
             extraPlayTime = 0f;
             source.loop = false;
-            return this;
-        }
-
-        public SoundPlayer WithParent(Transform parent = null)
-        {
-            this.transform.SetParent(parent);
             return this;
         }
 
@@ -175,5 +175,6 @@ namespace CustomUtility
                 sourcePlayer.pitchRange = targetPlayer.pitchRange;
             }
         }
+
     }
 }

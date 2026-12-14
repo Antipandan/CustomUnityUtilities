@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Pool;
-using Object = UnityEngine.Object;
 
 namespace CustomUtility
 {
@@ -30,7 +29,12 @@ namespace CustomUtility
             base.Awake();
             InitializePool();
         }
-        
+
+        protected virtual void OnValidate()
+        {
+            initialCapacity = Math.Clamp(initialCapacity, 1, maxCount - 1);
+        }
+
         private void InitializePool()
         {
             Reallocate(initialCapacity);
