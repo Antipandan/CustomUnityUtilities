@@ -3,11 +3,11 @@ using CustomUtility;
 using UnityEngine;
 using Random = System.Random;
 
-public class testAudio : MonoBehaviour
+public class testAudio : CustomMonoBehaviour
 {
     [SerializeField] private AudioClip clip;
     private SoundPlayer player;
-    private void OnEnable()
+    protected override void OnEnable()
     {
         player = SoundManager.Instance.GetFromPool();
         if (player != null && clip != null)
@@ -16,7 +16,7 @@ public class testAudio : MonoBehaviour
         }
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
         if (player != null)
         {
