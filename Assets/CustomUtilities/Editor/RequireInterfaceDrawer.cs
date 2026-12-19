@@ -8,14 +8,14 @@ using Object = UnityEngine.Object;
 namespace CustomUtility.Editor
 {
     [CustomPropertyDrawer(typeof(RequireInterface<>))]
-        [CustomPropertyDrawer(typeof(RequireInterface<,>))]
-
+    [CustomPropertyDrawer(typeof(RequireInterface<,>))]
     public class RequireInterfaceDrawer : PropertyDrawer
     {
         // cant think of a good way of getting the name of the member variable from the class so hardcoding it
-        const string UnderlyingValueFieldName = "underlyingValue";
+        private const string UnderlyingValueFieldName = "underlyingValue";
         private static GUIStyle labelStyle = new GUIStyle(EditorStyles.label);
         private const int defaultFieldOffsetX = 18;
+        
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             SerializedProperty underlyingProperty = property.FindPropertyRelative(UnderlyingValueFieldName);
@@ -63,6 +63,9 @@ namespace CustomUtility.Editor
             EditorGUI.EndProperty();
         }
 
+        /// <summary>
+        /// Retrieves info regarding generics from reference field. Handles IList cases as well
+        /// </summary>
         private static InterfaceArgs GetArguments(FieldInfo fieldInfo)
         {
             Type fieldType = fieldInfo.FieldType;
@@ -76,18 +79,19 @@ namespace CustomUtility.Editor
             
         }
         
-        private static bool TryGetTypes(Type type, out Type objType, out Type intfType)
+        private static bool TryGetTypes(Type type, out Type objType, out Type intType)
         {
-            objType = intfType = null;
+            objType = null;
+            intType = null;
 
             if (type == null) return false;
             if (!type.IsGenericType) return false;
 
-            var genericType = type.GetGenericTypeDefinition();
+            Type genericType = type.GetGenericTypeDefinition();
             if (genericType == typeof(RequireInterface<>)) type = type.BaseType;
             if (type == null || type.GetGenericTypeDefinition() != typeof(RequireInterface<,>)) return false;
             Type[] types = type.GetGenericArguments();
-            intfType = types[0];
+            intType = types[0];
             objType = types[1];
             return true;
 
@@ -98,6 +102,7 @@ namespace CustomUtility.Editor
             objectType = interfaceType = null;
             Type[] allInterfaces = type.GetInterfaces();
             if (allInterfaces.Length <= 0) return;
+            
             Type RequireInterfaceType = null;
             foreach (Type t in allInterfaces)
             {
@@ -114,22 +119,23 @@ namespace CustomUtility.Editor
         {
             if (targetObject != null)
             {
+                // reference does have the correct Interface implemented
                 property.objectReferenceValue = targetObject;
             }
             else
             {
-                string message = interfaceName != null
-                    ? $"GameObject '{componentNameOrType}'"
-                    : "assigned object";
+                string message = interfaceName != null ? $"GameObject '{componentNameOrType}'" : "assigned object";
 
                 Debug.LogWarning(
                     $"The {message} does not have a component that implements '{interfaceName}'."
                 );
+                // remove reference if wrong interface is provided
                 property.objectReferenceValue = null;
             }
         }
     }
 
+    // this should maybe be replaced with a class but this isn't a hot path so does it really matter?
     internal readonly struct InterfaceArgs
     {
         private readonly Type objectType;

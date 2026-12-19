@@ -16,14 +16,24 @@ namespace CustomUtility.CopyComponent
             source.CopyTransform(target);
         }
 
-        private static void CopyAnchor(this RectTransform source, RectTransform target)
+        /// <summary>
+        /// Copy anchor of source into target RectTransform
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
+        public static void CopyAnchor(this RectTransform source, RectTransform target)
         {
-            source.anchoredPosition = target.anchoredPosition;
-            source.anchorMin = target.anchorMin;
-            source.anchorMax = target.anchorMax;
+            target.anchoredPosition = source.anchoredPosition;
+            target.anchorMin = source.anchorMin;
+            target.anchorMax = source.anchorMax;
         }
 
-        private static void CopyTransform(this RectTransform source, RectTransform target)
+        /// <summary>
+        /// Copy Transform of source into target
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
+        public static void CopyTransform(this RectTransform source, RectTransform target)
         {
             target.position = source.position;
             target.anchoredPosition = source.anchoredPosition;

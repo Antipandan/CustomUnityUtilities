@@ -1,6 +1,3 @@
 ﻿using CustomUtility;
 using UnityEngine;
-public class SoundManager : SingletonObjectPool<SoundPlayer>
-{
-    
-}
+public class SoundManager : SingletonObjectPool<SoundPlayer> { }

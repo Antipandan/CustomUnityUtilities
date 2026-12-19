@@ -16,11 +16,11 @@ namespace CustomUtility
         [SerializeField] [HideInInspector] private AudioSource source;
         private Coroutine soundPlayerCoroutine = null;
 
-        public SoundPlayer BuilderObject
-        {
-            get => this;
-        }
-
+        /// <summary>
+        /// The audio clip currently playing in the AudioSource.
+        /// Returns null if no clip is assigned or loaded.
+        /// </summary>
+        /// <returns>The current <see cref="AudioClip" /> or null</returns>
         public AudioClip AudioClip
         {
             get => audioClip == null ? null : audioClip;
@@ -32,11 +32,19 @@ namespace CustomUtility
             } 
         }
 
+        /// <summary>
+        /// Extra play time in seconds. Used for extending the active time the object
+        /// </summary>
         public float ExtraPlayTimeSeconds
         {
             get => extraPlayTime / 1000f;
         }
 
+        /// <summary>
+        /// The internal <see cref="UnityEngine.AudioSource" /> component instance.
+        /// Guaranteed not to be null due to [RequireComponent](https://docs.unity3d.com/ScriptReference/RequireComponent.html).
+        /// </summary>
+        /// <returns>The attached <see cref="UnityEngine.AudioSource" /> component</returns>
         [CanBeNull]
         public AudioSource AudioSource
         {
@@ -55,6 +63,10 @@ namespace CustomUtility
             ReferenceValidator.CheckComponentForNull(ref source, gameObject, nameof(source));
         }
         
+        /// <summary>
+        /// Applies default sound settings to the AudioSource.
+        /// </summary>
+        /// <returns>The modified <see cref="SoundPlayer"/> for fluent method chaining (builder pattern)</returns>
         public SoundPlayer DefaultConfiguration()
         {
             source.playOnAwake = false;
@@ -65,12 +77,22 @@ namespace CustomUtility
             return this;
         }
 
+        /// <summary>
+        /// Sets the audio clip on this <see cref="SoundPlayer" />.
+        /// </summary>
+        /// <param name="clip">The new audio clip to load</param>
+        /// <returns>The modified <see cref="SoundPlayer"/> for fluent method chaining (builder pattern)</returns>
         public SoundPlayer SetSound(AudioClip clip)
         {
             AudioClip = clip;
             return this;
         }
 
+        /// <summary>
+        /// Starts the playback of a sound effect.
+        /// Automatically handles coroutine management and pool return on completion.
+        /// </summary>
+        /// <param name="clip">The audio clip to play</param>
         public void PlaySound(AudioClip clip)
         {
             if (clip == null) return;
@@ -78,6 +100,11 @@ namespace CustomUtility
             soundPlayerCoroutine = StartCoroutine(InternalPlaySound());
         }
 
+        /// <summary>
+        /// Coroutine wrapper that plays audio from source with additional duration.
+        /// Automatically stops existing coroutines and returns to pool on completion.
+        /// </summary>
+        /// <returns>A coroutine that yields the total play time including extra duration</returns>
         private IEnumerator InternalPlaySound()
         {
             if (soundPlayerCoroutine != null) StopCoroutine(soundPlayerCoroutine);
@@ -87,6 +114,9 @@ namespace CustomUtility
             ReturnToPool();
         }
 
+        /// <summary>
+        /// Stops the current sound playback and returns the player to the pool.
+        /// </summary>
         public void StopPlaySound()
         {
             if (soundPlayerCoroutine == null) return;
@@ -102,6 +132,10 @@ namespace CustomUtility
             SoundManager.Instance.ReturnToPool(this);
         }
 
+        /// <summary>
+        /// Randomizes the volume and pitch based on configured ranges.
+        /// </summary>
+        /// <param name="random">An <see cref="System.Random" /> to use for randomization</param>
         public void RandomizeValues(Random random)
         {
             if (source == null) return;
@@ -109,33 +143,57 @@ namespace CustomUtility
             RandomizePitch(random, true);
         }
 
+        /// <summary>
+        /// Randomizes the volume between configured range values.
+        /// </summary>
+        /// <param name="random">A <see cref="System.Random" /> to use for randomization</param>
+        /// <param name="skipNullCheck">If true, skips null check on source component to avoid performance penalty</param>
         public void RandomizeVolume(Random random, bool skipNullCheck = false)
         {
             if (!skipNullCheck && source == null) return;
             source.volume = random.RangeFloat(volumeRange.x, volumeRange.y);
         }
 
+        /// <summary>
+        /// Randomizes the pitch between configured range values.
+        /// </summary>
+        /// <param name="random">An <see cref="System.Random" /> to use for randomization</param>
+        /// <param name="skipNullCheck">If true, skips null check on source component to avoid performance penalty</param>
         public void RandomizePitch(Random random, bool skipNullCheck = false)
         {
             if (!skipNullCheck && source == null) return;
             source.pitch = random.RangeFloat(pitchRange.x, pitchRange.y);
         }
 
+        /// <summary>
+        /// Called when the <see cref="SoundPlayer" /> is taken from its pool.
+        /// </summary>
         public void OnGetObject()
         {
             IPoolable<SoundPlayer>.DefaultOnGetObject(this);
         }
 
+        /// <summary>
+        /// Called when the <see cref="SoundPlayer" /> is returned to the pool by another instance or automatically.
+        /// </summary>
         public void OnReleaseObject()
         {
             IPoolable<SoundPlayer>.DefaultOnReleaseObject(this);
         }
 
+        /// <summary>
+        /// Called when the <see cref="SoundPlayer" /> instance is destroyed from its pool.
+        /// </summary>
         public void OnDestroyObject()
         {
             IPoolable<SoundPlayer>.DefaultOnDestroyObject(this);
         }
 
+        /// <summary>
+        /// Copies all SoundPlayer and AudioSource properties to a target instance.
+        /// Includes both transform and component data for complete replication.
+        /// </summary>
+        /// <param name="target">The target <see cref="SoundPlayer" /> instance to copy data to</param>
         public void CopyComponent(SoundPlayer target)
         {
             CopyAudioSourceComponent(this.source, target.source);

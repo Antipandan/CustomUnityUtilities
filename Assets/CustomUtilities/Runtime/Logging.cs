@@ -530,12 +530,14 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.Error:
                 case ErrorSeverity.ScenePivotal:
+                    Debug.LogError(output, parentObject);
+                    break;
                 case ErrorSeverity.FatalError:
                     Debug.LogError(output, parentObject);
                     HandleBuildFailures();
                     break;
                 default:
-                    // I don't know what this means kind of
+                    // I don't know what this means, kind of
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
             }
         }
@@ -545,7 +547,7 @@ namespace CustomUtility
         /// </summary>
         private static void HandleBuildFailures()
         {
-            Application.Quit((int)ExitCodes.UndefinedError);
+            ErrorHandling.PreventEnteringPlayMode();
         }
         #endregion
     }

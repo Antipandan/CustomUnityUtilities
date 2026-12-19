@@ -5,7 +5,8 @@ namespace CustomUtility.Events
 {
     public interface IEventBindings<T>
     {
-        public event Action<T> OnEvent {
+        public event Action<T> OnEvent 
+        {
             add
             {
                 ErrorHandling.PreventEnteringPlayMode($"{nameof(OnEventNoArgs)} property" +

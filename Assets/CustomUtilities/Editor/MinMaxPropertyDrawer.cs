@@ -16,6 +16,7 @@ namespace CustomUtility.Editor
             MinMax underlyingAttribute = (MinMax)attribute; 
             EditorGUI.BeginProperty(position, label, property);
             SanityCheck(position, underlyingAttribute);
+            // ReSharper disable once SwitchStatementHandlesSomeKnownEnumValuesWithDefault
             switch (property.propertyType)
             {
                 case SerializedPropertyType.Vector2:
@@ -25,7 +26,7 @@ namespace CustomUtility.Editor
                     HandleIntCase(label, position, property, underlyingAttribute);
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException("Couldn't find appropriate type");
+                    throw new ArgumentOutOfRangeException($"Couldn't find appropriate type");
             }
             EditorGUI.EndProperty();
         }
@@ -38,6 +39,9 @@ namespace CustomUtility.Editor
             }
         }
 
+        /// <summary>
+        /// Handles drawing a min max slider when both values are floats. Also handles values
+        /// </summary>
         private void HandleFloatCase(GUIContent label, Rect position, SerializedProperty property, MinMax underlyingAttribute)
         {
             SerializedProperty xProp = property.FindPropertyRelative(xValue);
@@ -60,6 +64,9 @@ namespace CustomUtility.Editor
             }
         }
 
+        /// <summary>
+        /// Handles drawing a min max slider when both values are ints. Also handles values 
+        /// </summary>
         private void HandleIntCase(GUIContent label, Rect position, SerializedProperty property,
             MinMax underlyingAttribute)
         {
