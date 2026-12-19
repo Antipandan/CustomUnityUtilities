@@ -7,7 +7,7 @@ using Random = System.Random;
 namespace CustomUtility
 {
     [RequireComponent(typeof(AudioSource))]
-    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>, ICustomCopy<SoundPlayer>, IObjectBuilder<SoundPlayer>
+    public class SoundPlayer : CustomMonoBehaviour, ISoundPlayer, IPoolable<SoundPlayer>, ICustomCopy<SoundPlayer>
     {
         [SerializeField] private AudioClip audioClip;
         [SerializeField] [Range(0f, 999999f)] [Tooltip("Time in milliseconds")] private float extraPlayTime = 0f;

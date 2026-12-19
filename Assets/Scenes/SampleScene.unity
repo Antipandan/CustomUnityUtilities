@@ -1199,8 +1199,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32cab1b2dc1d40e794a0ff3e1f2d60be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Development::SoundManager
-  maxCount: 100
-  initialCapacity: 2
+  maxCount: 2
+  initialCapacity: 1
   OnTakeFromPool:
     m_PersistentCalls:
       m_Calls: []
