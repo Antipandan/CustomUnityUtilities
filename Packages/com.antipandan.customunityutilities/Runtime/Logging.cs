@@ -530,6 +530,8 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.Error:
                 case ErrorSeverity.ScenePivotal:
+                    Debug.LogError(output, parentObject);
+                    break;
                 case ErrorSeverity.FatalError:
                     Debug.LogError(output, parentObject);
                     HandleBuildFailures();
@@ -545,7 +547,10 @@ namespace CustomUtility
         /// </summary>
         private static void HandleBuildFailures()
         {
-            Application.Quit((int)ExitCodes.UndefinedError);
+            #if UNITY_EDITOR
+            ErrorHandling.PreventEnteringPlayMode();
+            #endif
+            return;
         }
         #endregion
     }

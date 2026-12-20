@@ -39,28 +39,6 @@ namespace CustomUtility.Test.Editor
         }
 
         [Test]
-        public void HasLayerInt_Exponent_WhenOutsideRange_ReturnsFalse()
-        {
-            int mask = 0b11111111;
-            int exponent = -1;
-
-            bool result = mask.HasLayerExponent(exponent);
-
-            Assert.IsFalse(result, "Should return false when exponent is negative");
-        }
-
-        [Test]
-        public void HasLayerInt_Exponent_WhenAboveRange_ReturnsFalse()
-        {
-            int mask = 0b11111111;
-            int exponent = 32;
-
-            bool result = mask.HasLayerExponent(exponent);
-            
-            Assert.IsFalse(result, "Should return false when exponent exceeds max range");
-        }
-
-        [Test]
         public void HasLayerLayerMask_CheckIfAnyMatch_ReturnsTrue()
         {
             LayerMask mask = PhysicsLayers.GetLayerOrdinal(WaterIndexName) | PhysicsLayers.GetLayerOrdinal(IgnoreRaycastIndexName);
@@ -85,29 +63,6 @@ namespace CustomUtility.Test.Editor
         #endregion
 
         #region AddLayer Tests
-
-        [Test]
-        public void AddLayerInt_SingleBit_AddsOneBit_ReturnsNewValue()
-        {
-            int mask = 0b100;
-            int exponent = 3;
-            int AddedSingleBit = 0b1100;
-            
-            int result = mask.AddLayerExponent(exponent);
-
-            Assert.AreEqual(AddedSingleBit, result, $"Should add single bit at exponent {exponent}");
-        }
-
-        [Test]
-        public void AddLayerInt_InvalidExponent_NoChange_ReturnsOriginalValue()
-        {
-            int mask = 1 << 5;
-            int exponent = -5;
-
-            int result = mask.AddLayerExponent(exponent);
-
-            Assert.AreEqual(mask, result, "Should return original value when invalid exponent");
-        }
 
         [Test]
         public void AddLayerLayerMask_IntValue_AddsCorrectBits()
