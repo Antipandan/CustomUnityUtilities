@@ -53,7 +53,7 @@ namespace CustomUtility
 
         protected override void Awake()
         {
-            base.Awake();
+            CheckReferences();
             AudioClip = audioClip;
             DefaultConfiguration();
         }

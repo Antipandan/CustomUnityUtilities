@@ -1,7 +1,7 @@
 ﻿using NUnit.Framework;
 using UnityEngine.TestTools;
 
-namespace CustomUtility
+namespace CustomUtility.Test.Editor
 {
     public class LoggingTest
     {

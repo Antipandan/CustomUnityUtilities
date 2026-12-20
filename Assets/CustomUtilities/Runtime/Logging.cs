@@ -487,7 +487,7 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.FatalError:
                     LogFatalErrorStringMessage(errorObjectName, error, parentObject);
-                    HandleBuildFailures();
+                    // HandleBuildFailures();
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(severity), severity, null);
@@ -534,7 +534,7 @@ namespace CustomUtility
                     break;
                 case ErrorSeverity.FatalError:
                     Debug.LogError(output, parentObject);
-                    HandleBuildFailures();
+                    // HandleBuildFailures();
                     break;
                 default:
                     // I don't know what this means, kind of

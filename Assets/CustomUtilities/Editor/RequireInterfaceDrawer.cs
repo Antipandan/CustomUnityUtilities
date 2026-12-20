@@ -12,8 +12,8 @@ namespace CustomUtility.Editor
     public class RequireInterfaceDrawer : PropertyDrawer
     {
         // cant think of a good way of getting the name of the member variable from the class so hardcoding it
-        private const string UnderlyingValueFieldName = "underlyingValue";
         private static GUIStyle labelStyle = new GUIStyle(EditorStyles.label);
+        private const string UnderlyingValueFieldName = "underlyingValue";
         private const int defaultFieldOffsetX = 18;
         
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
