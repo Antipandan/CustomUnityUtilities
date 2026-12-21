@@ -63,6 +63,14 @@ namespace CustomUtility
             return instance;
         }
 
+        /// <summary>
+        /// Changes the layer of a gameObject instance. Returns instance to be used with builder pattern
+        /// </summary>
+        /// <param name="instance">Instance to change the layer of</param>
+        /// <param name="index">New LayerMask index. The Binary representation
+        /// of index will be added to the LayerMask, meaning several
+        /// layers may be added at the same time if combined
+        /// </param>
         public static GameObject WithLayerIndex(this GameObject instance, int index)
         {
             if (index < 0 || index >= 32) return instance;

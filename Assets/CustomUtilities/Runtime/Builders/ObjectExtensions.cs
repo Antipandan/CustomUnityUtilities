@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace CustomUtility
 {
@@ -12,9 +13,9 @@ namespace CustomUtility
         /// <param name="instance">The MonoBehaviour instance to modify</param>
         /// <param name="name">The new name to assign to the GameObject</param>
         /// <returns>The modified <typeparamref name="T"/> for fluent method chaining (builder pattern)</returns>
-        public static T WithName<T>(this T instance, string name) where T : MonoBehaviour
+        public static T WithName<T>(this T instance, string name) where T : Object
         {
-            instance.gameObject.name = name;
+            instance.name = name;
             return instance;
         }
 
@@ -38,9 +39,9 @@ namespace CustomUtility
         /// <param name="instance">The MonoBehaviour instance to modify</param>
         /// <param name="flags">The hide flags to set (e.g., HideFlags.HideAndDontSave)</param>
         /// <returns>The modified <typeparamref name="T"/> for fluent method chaining (builder pattern)</returns>
-        public static T WithHideFlags<T>(this T instance, HideFlags flags) where T : MonoBehaviour
+        public static T WithHideFlags<T>(this T instance, HideFlags flags) where T : Object
         {
-            instance.gameObject.hideFlags = flags;
+            instance.hideFlags = flags;
             return instance;
         }
 

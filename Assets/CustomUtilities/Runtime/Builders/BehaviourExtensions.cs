@@ -9,10 +9,10 @@ namespace CustomUtility
         /// Returns instance to be used with the Builder pattern
         /// </summary>
         /// <param name="instance">Instance to modify</param>
-        /// <param name="isActiveAndEnabled">Value for property IsActiveAndEnabled</param>
-        public static T WithIsActiveAndEnabled<T>(this T instance, bool isActiveAndEnabled = true) where T : MonoBehaviour
+        /// <param name="enabled">Value for property <see cref="Behaviour.enabled"/></param>
+        public static T WithEnabled<T>(this T instance, bool enabled = true) where T : Behaviour
         {
-            instance.gameObject.SetActive(isActiveAndEnabled);
+            instance.enabled = enabled;
             return instance;
         }
     }
