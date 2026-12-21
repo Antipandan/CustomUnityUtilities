@@ -69,7 +69,7 @@ namespace CustomUtility
         /// <br/>2 - 3<br/>1 - 4. Values are converted to Vector2 for easier integration in 2D projects
         /// </summary>
         /// <param name="bounds">Bounds to get front faces of</param>
-        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1)
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extraSize to (1,1)
         /// will double the dimensions on all axis. Value (0,0) is standard
         /// and won't make the object be drawn bigger</param>
         /// <returns>Front face of bounds</returns>
@@ -116,7 +116,7 @@ namespace CustomUtility
         /// Intended to be used in 2D projects
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1,1)
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extraSize to (1,1,1)
         /// will double the dimensions on all axis. Value (0,0,0) is standard
         /// and won't make the object be drawn bigger</param>
         public static void DrawAABBOutlineGizmos2D(Bounds bounds, Vector2 extraSize = default)
@@ -137,7 +137,7 @@ namespace CustomUtility
         /// Used to draw the bounds of something as a gizmo. Use this method under event function OnGizmo...
         /// </summary>
         /// <param name="bounds">Bounds to draw outline around</param>
-        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extrSize to (1,1,1)
+        /// <param name="extraSize">Extra size of the drawn object. Note that this setting the extraSize to (1,1,1)
         /// will double the dimensions on all axis. Value (0,0,0) is standard
         /// and won't make the object be drawn bigger</param>
         public static void DrawAABBOutlineGizmos3D(Bounds bounds, Vector3 extraSize = default)

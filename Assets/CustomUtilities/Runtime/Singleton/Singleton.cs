@@ -29,7 +29,6 @@ public abstract class Singleton<T> : MonoBehaviour where T : Singleton<T>
                 instance = FindAnyObjectByType<T>(findObjectsInactive: FindObjectsInactive.Include);
                 if (instance == null) instance = CreateInstance();
             }
-
             return instance;
         }
     }

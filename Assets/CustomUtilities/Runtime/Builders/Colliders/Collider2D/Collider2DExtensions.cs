@@ -172,6 +172,5 @@ namespace CustomUtility
             instance.usedByEffector = usedByEffector;
             return instance;
         }
-        
     }
 }

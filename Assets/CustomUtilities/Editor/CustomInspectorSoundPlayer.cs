@@ -17,7 +17,10 @@ namespace CustomUtility.Editor
         private bool randomizeValues = false;
         private SoundPlayer player;
 
-        private void OnEnable()
+        /// <summary>
+        /// Initializes the inspector editor and caches serialized properties for display.
+        /// </summary>
+        public void OnEnable()
         {
             player = (SoundPlayer)target;
             extraPlayTimeProperty = serializedObject.FindProperty("extraPlayTime");
@@ -26,6 +29,9 @@ namespace CustomUtility.Editor
             audioSourceProperty = serializedObject.FindProperty("source");
         }
 
+        /// <summary>
+        /// Renders the inspector UI for the <see cref="SoundPlayer"/> component.
+        /// </summary>
         public override void OnInspectorGUI()
         {
             serializedObject.Update();

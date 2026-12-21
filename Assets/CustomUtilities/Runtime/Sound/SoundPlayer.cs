@@ -233,6 +233,5 @@ namespace CustomUtility
                 sourcePlayer.pitchRange = targetPlayer.pitchRange;
             }
         }
-
     }
 }
