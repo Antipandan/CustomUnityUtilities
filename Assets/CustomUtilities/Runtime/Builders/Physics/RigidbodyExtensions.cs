@@ -11,7 +11,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="angularDamping">The new angular damping value (0.0 = none, 1.0 = maximum friction)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithAngularDamping(this Rigidbody instance, float angularDamping)
+        public static TRigidbody WithAngularDamping<TRigidbody>(this TRigidbody instance, float angularDamping) where TRigidbody : Rigidbody
         {
             instance.angularDamping = angularDamping;
             return instance;
@@ -24,7 +24,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="angularVelocity">The new angular velocity vector (rad/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithAngularVelocity(this Rigidbody instance, Vector3 angularVelocity)
+        public static TRigidbody WithAngularVelocity<TRigidbody>(this TRigidbody instance, Vector3 angularVelocity) where TRigidbody : Rigidbody
         {
             instance.angularVelocity = angularVelocity;
             return instance;
@@ -37,7 +37,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="automaticCenterOfMass">If true, center of mass recalculates during simulation; if false, it's fixed.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithAutomaticCenterOfMass(this Rigidbody instance, bool automaticCenterOfMass)
+        public static TRigidbody WithAutomaticCenterOfMass<TRigidbody>(this TRigidbody instance, bool automaticCenterOfMass) where TRigidbody : Rigidbody
         {
             instance.automaticCenterOfMass = automaticCenterOfMass;
             return instance;
@@ -50,7 +50,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="automaticInertiaTensor">If true, inertia tensor is calculated from mesh; if false, it's set manually.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithInertiaTensor(this Rigidbody instance, bool automaticInertiaTensor)
+        public static TRigidbody WithInertiaTensor<TRigidbody>(this TRigidbody instance, bool automaticInertiaTensor) where TRigidbody :  Rigidbody
         {
             instance.automaticInertiaTensor = automaticInertiaTensor;   
             return instance;
@@ -63,7 +63,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="centerOfMass">The new center of mass position relative to transform origin</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithCenterOfMass(this Rigidbody instance, Vector3 centerOfMass)
+        public static TRigidbody WithCenterOfMass<TRigidbody>(this TRigidbody instance, Vector3 centerOfMass) where TRigidbody : Rigidbody
         {
             instance.centerOfMass = centerOfMass;
             return instance;
@@ -76,7 +76,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="collisionDetectionMode">The new collision mode (Continuous, Discrete, or Fixed)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithCollisionDetectionMode(this Rigidbody instance, CollisionDetectionMode collisionDetectionMode)
+        public static TRigidbody WithCollisionDetectionMode<TRigidbody>(this TRigidbody instance, CollisionDetectionMode collisionDetectionMode) where TRigidbody : Rigidbody
         {
             instance.collisionDetectionMode = collisionDetectionMode;
             return instance;
@@ -89,7 +89,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="constraints">The new constraints mask (Translation or Rotation restrictions)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithConstraints(this Rigidbody instance, RigidbodyConstraints constraints)
+        public static TRigidbody WithConstraints<TRigidbody>(this TRigidbody instance, RigidbodyConstraints constraints) where TRigidbody : Rigidbody
         {
             instance.constraints = constraints;
             return instance;
@@ -102,7 +102,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="detectCollisions">If true, collisions are detected; if false, it's disabled.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithDetectCollisions(this Rigidbody instance, bool detectCollisions)
+        public static TRigidbody WithDetectCollisions<TRigidbody>(this TRigidbody instance, bool detectCollisions) where TRigidbody : Rigidbody
         {
             instance.detectCollisions = detectCollisions;
             return instance;
@@ -115,7 +115,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="excludeLayers">The layer mask of objects to exclude from collisions</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithExcludeLayers(this Rigidbody instance, LayerMask excludeLayers)
+        public static TRigidbody WithExcludeLayers<TRigidbody>(this TRigidbody instance, LayerMask excludeLayers) where TRigidbody : Rigidbody
         {
             instance.excludeLayers = excludeLayers;
             return instance;
@@ -128,7 +128,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="freezeRotation">If true, rotation is frozen; if false, it can rotate freely.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithFreezeRotation(this Rigidbody instance, bool freezeRotation)
+        public static TRigidbody WithFreezeRotation<TRigidbody>(this TRigidbody instance, bool freezeRotation) where TRigidbody : Rigidbody
         {
             instance.freezeRotation = freezeRotation;
             return instance;
@@ -141,7 +141,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="includeLayers">The layer mask of objects to include in collisions</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithIncludeLayers(this Rigidbody instance, LayerMask includeLayers)
+        public static TRigidbody WithIncludeLayers<TRigidbody>(this TRigidbody instance, LayerMask includeLayers) where TRigidbody : Rigidbody
         {
             instance.includeLayers = includeLayers;
             return instance;
@@ -154,7 +154,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="interpolation">The new interpolation mode (None or Interpolate)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithInterpolation(this Rigidbody instance, RigidbodyInterpolation interpolation)
+        public static TRigidbody WithInterpolation<TRigidbody>(this TRigidbody instance, RigidbodyInterpolation interpolation) where TRigidbody : Rigidbody
         {
             instance.interpolation = interpolation;
             return instance;
@@ -167,7 +167,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="isKinematic">If true, the object doesn't respond to physics; if false, it's dynamic.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithIsKinematic(this Rigidbody instance, bool isKinematic)
+        public static TRigidbody WithIsKinematic<TRigidbody>(this TRigidbody instance, bool isKinematic) where TRigidbody : Rigidbody
         {
             instance.isKinematic = isKinematic;
             return instance;
@@ -180,7 +180,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="linearDamping">The new linear damping value (0.0 = none, 1.0 = maximum friction)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithLinearDamping(this Rigidbody instance, float linearDamping)
+        public static TRigidbody WithLinearDamping<TRigidbody>(this TRigidbody instance, float linearDamping) where TRigidbody : Rigidbody
         {
             instance.linearDamping = linearDamping;
             return instance;
@@ -193,7 +193,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="linearVelocity">The new linear velocity vector (m/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithLinearVelocity(this Rigidbody instance, Vector3 linearVelocity)
+        public static TRigidbody WithLinearVelocity<TRigidbody>(this TRigidbody instance, Vector3 linearVelocity) where TRigidbody : Rigidbody
         {
             instance.linearVelocity = linearVelocity;
             return instance;
@@ -206,7 +206,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="mass">The new mass value (0.0 to positive float)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithMass(this Rigidbody instance, float mass)
+        public static TRigidbody WithMass<TRigidbody>(this TRigidbody instance, float mass) where TRigidbody : Rigidbody
         {
             instance.mass = mass;
             return instance;
@@ -219,7 +219,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="maxAngularVelocity">The maximum angular velocity allowed (rad/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithMaxAngularVelocity(this Rigidbody instance, float maxAngularVelocity)
+        public static TRigidbody WithMaxAngularVelocity<TRigidbody>(this TRigidbody instance, float maxAngularVelocity) where TRigidbody : Rigidbody
         {
             instance.maxAngularVelocity = maxAngularVelocity;
             return instance;
@@ -232,7 +232,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="maxDepenetrationVelocity">The maximum penetration velocity allowed (m/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithMaxDepenetrationVelocity(this Rigidbody instance, float maxDepenetrationVelocity)
+        public static TRigidbody WithMaxDepenetrationVelocity<TRigidbody>(this TRigidbody instance, float maxDepenetrationVelocity) where TRigidbody : Rigidbody
         {
             instance.maxDepenetrationVelocity = maxDepenetrationVelocity;
             return instance;
@@ -245,7 +245,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="maxLinearVelocity">The maximum linear velocity allowed (m/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithMaxLinearVelocity(this Rigidbody instance, float maxLinearVelocity)
+        public static TRigidbody WithMaxLinearVelocity<TRigidbody>(this TRigidbody instance, float maxLinearVelocity) where TRigidbody : Rigidbody
         {
             instance.maxLinearVelocity = maxLinearVelocity;
             return instance;
@@ -258,7 +258,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="position">The new world position in space (meters)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithPosition(this Rigidbody instance, Vector3 position)
+        public static TRigidbody WithPosition<TRigidbody>(this TRigidbody instance, Vector3 position) where TRigidbody : Rigidbody
         {
             instance.position = position;
             return instance;
@@ -271,7 +271,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="rotation">The new rotation in world space (Quaternion)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithRotation(this Rigidbody instance, Quaternion rotation)
+        public static TRigidbody WithRotation<TRigidbody>(this TRigidbody instance, Quaternion rotation) where TRigidbody : Rigidbody
         {
             instance.rotation = rotation;
             return instance;
@@ -284,7 +284,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="eulerAngles">The new rotation in euler angles (x, y, z) (degrees)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithRotation(this Rigidbody instance, Vector3 eulerAngles)
+        public static TRigidbody WithRotation<TRigidbody>(this TRigidbody instance, Vector3 eulerAngles) where TRigidbody : Rigidbody
         {
             instance.rotation = Quaternion.Euler(eulerAngles);
             return instance;
@@ -297,7 +297,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="sleepThreshold">The new sleep threshold value (m/s)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithSleepThreshold(this Rigidbody instance, float sleepThreshold)
+        public static TRigidbody WithSleepThreshold<TRigidbody>(this TRigidbody instance, float sleepThreshold) where TRigidbody : Rigidbody
         {
             instance.sleepThreshold = sleepThreshold;
             return instance;
@@ -310,7 +310,7 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="solverIterations">The number of iterations for solving collisions (positive integer)</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithSolverIterations(this Rigidbody instance, int solverIterations)
+        public static TRigidbody WithSolverIterations<TRigidbody>(this TRigidbody instance, int solverIterations) where TRigidbody  : Rigidbody
         {
             instance.solverIterations = solverIterations;
             return instance;
@@ -323,7 +323,8 @@ namespace CustomUtility
         /// <param name="instance">The Rigidbody instance to modify</param>
         /// <param name="useGravity">If true, gravity affects the object; if false, it's disabled.</param>
         /// <returns>The modified Rigidbody for fluent method chaining (builder pattern)</returns>
-        public static Rigidbody WithUseGravity(this Rigidbody instance, bool useGravity)
+        public static TRigidbody WithUseGravity<TRigidbody>(this TRigidbody instance, bool useGravity) where TRigidbody : Rigidbody
+
         {
             instance.useGravity = useGravity;
             return instance;

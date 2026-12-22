@@ -13,7 +13,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="allowOcclusionWhenDynamic">If true, occlusion culling is enabled when dynamic; if false, it's disabled.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithAllowOcclusionWhenDynamic(this Renderer instance, bool allowOcclusionWhenDynamic)
+        public static TRenderer WithAllowOcclusionWhenDynamic<TRenderer>(this TRenderer instance, bool allowOcclusionWhenDynamic) where TRenderer :  Renderer
         {
             instance.allowOcclusionWhenDynamic = allowOcclusionWhenDynamic;
             return instance;
@@ -26,7 +26,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="bounds">The new collision bounds (half-extents and center)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithBounds(this Renderer instance, Bounds bounds)
+        public static TRenderer WithBounds<TRenderer>(this TRenderer instance, Bounds bounds) where TRenderer : Renderer
         {
             instance.bounds = bounds;
             return instance;
@@ -39,7 +39,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="enabled">If true, the renderer is visible; if false, it's hidden.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithEnabled(this Renderer instance, bool enabled)
+        public static TRenderer WithEnabled<TRenderer>(this TRenderer instance, bool enabled) where TRenderer :  Renderer
         {
             instance.enabled = enabled;
             return instance;
@@ -52,7 +52,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="forceMeshLOD">The new forced mesh LOD level (0 = default, 255 = highest detail)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithForceMeshLOD(this Renderer instance, short forceMeshLOD)
+        public static TRenderer WithForceMeshLOD<TRenderer>(this TRenderer instance, short forceMeshLOD) where TRenderer  : Renderer
         {
             instance.forceMeshLod = forceMeshLOD;
             return instance;
@@ -65,7 +65,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="forceRenderingOff">If true, rendering is forced off; if false, it's normal.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithForceRenderingOff(this Renderer instance, bool forceRenderingOff)
+        public static TRenderer WithForceRenderingOff<TRenderer>(this TRenderer instance, bool forceRenderingOff) where TRenderer : Renderer
         {
             instance.forceRenderingOff = forceRenderingOff;
             return instance;
@@ -78,7 +78,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="lightMapIndex">The new light map index value (0 = default)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithLightMapIndex(this Renderer instance, int lightMapIndex)
+        public static TRenderer WithLightMapIndex<TRenderer>(this TRenderer instance, int lightMapIndex) where TRenderer : Renderer
         {
             instance.lightmapIndex = lightMapIndex;
             return instance;
@@ -91,7 +91,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="lightMapScaleOffset">The new light map scale and offset values (x = min, y = max)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithLightMapScaleOffset(this Renderer instance, Vector4 lightMapScaleOffset)
+        public static TRenderer WithLightMapScaleOffset<TRenderer>(this TRenderer instance, Vector4 lightMapScaleOffset) where TRenderer : Renderer
         {
             instance.lightmapScaleOffset = lightMapScaleOffset;
             return instance;
@@ -104,7 +104,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="lightProbeProxyVolumeOverride">The new light probe volume to override or null to remove</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithLightProbeProxyVolumeOverride(this Renderer instance, GameObject lightProbeProxyVolumeOverride)
+        public static TRenderer WithLightProbeProxyVolumeOverride<TRenderer>(this TRenderer instance, GameObject lightProbeProxyVolumeOverride) where TRenderer : Renderer
         {
             instance.lightProbeProxyVolumeOverride = lightProbeProxyVolumeOverride;
             return instance;
@@ -117,7 +117,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="lightProbeUsage">The new light probe usage mode (None or Automatic)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithLightProbeUsage(this Renderer instance, LightProbeUsage lightProbeUsage)
+        public static TRenderer WithLightProbeUsage<TRenderer>(this TRenderer instance, LightProbeUsage lightProbeUsage) where TRenderer : Renderer
         {
             instance.lightProbeUsage = lightProbeUsage;
             return instance;
@@ -130,7 +130,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="localBounds">The new local bounds (half-extents and center)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithLocalBounds(this Renderer instance, Bounds localBounds)
+        public static TRenderer WithLocalBounds<TRenderer>(this TRenderer instance, Bounds localBounds) where TRenderer : Renderer
         {
             instance.localBounds = localBounds;
             return instance;
@@ -143,7 +143,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="material">The new Material to use or null to remove material</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithMaterial(this Renderer instance, Material material)
+        public static TRenderer WithMaterial<TRenderer>(this TRenderer instance, Material material) where TRenderer : Renderer
         {
             instance.material = material;
             return instance;
@@ -156,7 +156,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="meshLODSelectionBias">The new LOD selection bias value (higher = more detail)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithMeshLODSelectionBias(this Renderer instance, float meshLODSelectionBias)
+        public static TRenderer WithMeshLODSelectionBias<TRenderer>(this TRenderer instance,
+            float meshLODSelectionBias) where TRenderer : Renderer
         {
             instance.meshLodSelectionBias = meshLODSelectionBias;
             return instance;
@@ -169,7 +170,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="motionVectorGenerationMode">The new motion vector generation mode (Off or On)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithMotionVectorGenerationMode(this Renderer instance, MotionVectorGenerationMode motionVectorGenerationMode)
+        public static TRenderer WithMotionVectorGenerationMode<TRenderer>(this TRenderer instance,
+            MotionVectorGenerationMode motionVectorGenerationMode) where TRenderer : Renderer
         {
             instance.motionVectorGenerationMode = motionVectorGenerationMode;
             return instance;
@@ -182,7 +184,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="probeAnchor">The new transform to anchor light probe rendering or null to remove</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithProbeAnchor(this Renderer instance, Transform probeAnchor)
+        public static TRenderer WithProbeAnchor<TRenderer>(this TRenderer instance, Transform probeAnchor) where TRenderer : Renderer
         {
             instance.probeAnchor =  probeAnchor;
             return instance;
@@ -195,7 +197,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="rayTracingAccelerationStructureBuildFlags">The new build flags configuration (build on/off mode)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRayTracingAccelerationStructureBuildFlags(this Renderer instance, RayTracingAccelerationStructureBuildFlags rayTracingAccelerationStructureBuildFlags)
+        public static TRenderer WithRayTracingAccelerationStructureBuildFlags<TRenderer>(this TRenderer instance,
+            RayTracingAccelerationStructureBuildFlags rayTracingAccelerationStructureBuildFlags) where TRenderer : Renderer
         {
             instance.rayTracingAccelerationStructureBuildFlags = rayTracingAccelerationStructureBuildFlags;
             return instance;
@@ -208,7 +211,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="BuildFlagOverride">If true, build flag override is enabled; if false, it's disabled.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRayTracingAccelerationStructureBuildFlagsOverride(this Renderer instance, bool BuildFlagOverride)
+        public static TRenderer WithRayTracingAccelerationStructureBuildFlagsOverride<TRenderer>(this TRenderer instance, bool BuildFlagOverride) where TRenderer : Renderer
         {
             instance.rayTracingAccelerationStructureBuildFlagsOverride = BuildFlagOverride;
             return instance;
@@ -221,7 +224,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="rayTracingMode">The new ray tracing mode (Off or On)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRayTracingMode(this Renderer instance, RayTracingMode rayTracingMode)
+        public static TRenderer WithRayTracingMode<TRenderer>(this TRenderer instance, RayTracingMode rayTracingMode)
+            where TRenderer : Renderer
         {
             instance.rayTracingMode = rayTracingMode;
             return instance;
@@ -234,7 +238,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="realTimeLightmapIndex">The new real-time light map index value (0 = default)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRealTimeLightmapIndex(this Renderer instance, int realTimeLightmapIndex)
+        public static TRenderer WithRealTimeLightmapIndex<TRenderer>(this TRenderer instance, int realTimeLightmapIndex) where TRenderer : Renderer
         {
             instance.realtimeLightmapIndex = realTimeLightmapIndex;
             return instance;
@@ -247,7 +251,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="realTimeLightmapScaleOffset">The new real-time light map scale and offset values (x = min, y = max)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRealTimeLightmapScaleOffset(this Renderer instance, Vector4 realTimeLightmapScaleOffset)
+        public static TRenderer WithRealTimeLightmapScaleOffset<TRenderer>(this TRenderer instance,
+            Vector4 realTimeLightmapScaleOffset) where TRenderer : Renderer
         {
             instance.realtimeLightmapScaleOffset = realTimeLightmapScaleOffset;
             return instance;
@@ -260,7 +265,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="receiveShadows">If true, the renderer receives shadows; if false, it's disabled.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithReceiveShadows(this Renderer instance, bool receiveShadows)
+        public static TRenderer WithReceiveShadows<TRenderer>(this TRenderer instance,
+            bool receiveShadows) where TRenderer : Renderer
         {
             instance.receiveShadows = receiveShadows;
             return instance;
@@ -273,7 +279,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="reflectionProbeUsage">The new reflection probe usage mode (None or Automatic)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithReflectionProbeUsage(this Renderer instance, ReflectionProbeUsage reflectionProbeUsage)
+        public static TRenderer WithReflectionProbeUsage<TRenderer>(this TRenderer instance,
+            ReflectionProbeUsage reflectionProbeUsage) where TRenderer : Renderer
         {
             instance.reflectionProbeUsage = reflectionProbeUsage;
             return instance;
@@ -286,7 +293,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="priority">The new renderer priority value (higher = drawn later)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithRendererPriority(this Renderer instance, int priority)
+        public static TRenderer WithRendererPriority<TRenderer>(this TRenderer instance, int priority)
+            where TRenderer : Renderer
         {
             instance.rendererPriority = priority;
             return instance;
@@ -299,11 +307,12 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="shadowCastingMode">The new shadow casting mode (Off or On)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-    public static Renderer WithShadowCastingMode(this Renderer instance, ShadowCastingMode shadowCastingMode)
-    {
-        instance.shadowCastingMode = shadowCastingMode;
-        return instance;
-    }
+        public static TRenderer WithShadowCastingMode<TRenderer>(this TRenderer instance,
+                ShadowCastingMode shadowCastingMode) where TRenderer : Renderer
+        {
+            instance.shadowCastingMode = shadowCastingMode;
+            return instance;
+        }
 
         /// <summary>
         /// Sets the shared material of a Renderer instance using Material reference via <see cref="Renderer.sharedMaterial" />.
@@ -312,7 +321,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="material">The new Material to use or null to remove material</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithSharedMaterial(this Renderer instance, Material material)
+        public static TRenderer WithSharedMaterial<TRenderer>(this TRenderer instance,
+            Material material) where TRenderer : Renderer
         {
             instance.sharedMaterial = material;
             return instance;
@@ -325,7 +335,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="materials">The new shared materials array or null to remove</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithShardMaterials(this Renderer instance, Material[] materials)
+        public static TRenderer WithShardMaterials<TRenderer>(this TRenderer instance, Material[] materials)
+            where TRenderer : Renderer
         {
             instance.sharedMaterials = materials;
             return instance;
@@ -338,7 +349,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="sortingLayerID">The new sorting layer ID value (0 = default)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithSortingLayerID(this Renderer instance, int sortingLayerID)
+        public static TRenderer WithSortingLayerID<TRenderer>(this TRenderer instance,
+            int sortingLayerID) where TRenderer : Renderer
         {
             instance.sortingLayerID = sortingLayerID;
             return instance;
@@ -351,7 +363,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="sortingLayerName">The new sorting layer name string (e.g., "GameObjects")</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithSortingLayerName(this Renderer instance, string sortingLayerName)
+        public static TRenderer WithSortingLayerName<TRenderer>(this TRenderer instance,
+            string sortingLayerName) where TRenderer : Renderer
         {
             instance.sortingLayerName = sortingLayerName;
             return instance;
@@ -364,7 +377,8 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="sortingOrder">The new sorting order value (0 = default)</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithSortingOrder(this Renderer instance, int sortingOrder)
+        public static TRenderer WithSortingOrder<TRenderer>(this TRenderer instance,
+            int sortingOrder) where TRenderer : Renderer
         {
             instance.sortingOrder = sortingOrder;
             return instance;
@@ -377,7 +391,7 @@ namespace CustomUtility
         /// <param name="instance">The Renderer instance to modify</param>
         /// <param name="staticShadowCaster">If true, the renderer casts static shadows; if false, it's dynamic.</param>
         /// <returns>The modified Renderer for fluent method chaining (builder pattern)</returns>
-        public static Renderer WithStaticShadowCaster(this Renderer instance, bool staticShadowCaster)
+        public static TRenderer WithStaticShadowCaster<TRenderer>(this TRenderer instance, bool staticShadowCaster) where TRenderer : Renderer
         {
             instance.staticShadowCaster = staticShadowCaster;
             return instance;

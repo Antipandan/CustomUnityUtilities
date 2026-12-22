@@ -11,7 +11,7 @@ namespace CustomUtility
         /// <param name="instance">The MeshRenderer instance to modify</param>
         /// <param name="additionalMesh">The new Mesh to add or null to remove the mesh</param>
         /// <returns>The modified MeshRenderer for fluent method chaining (builder pattern)</returns>
-        public static MeshRenderer WithAdditionalVertexStreams(this MeshRenderer instance, Mesh additionalMesh)
+        public static TMeshRenderer WithAdditionalVertexStreams<TMeshRenderer>(this TMeshRenderer instance, Mesh additionalMesh) where TMeshRenderer : MeshRenderer
         {
             instance.additionalVertexStreams = additionalMesh;
             return instance;
@@ -24,7 +24,7 @@ namespace CustomUtility
         /// <param name="instance">The MeshRenderer instance to modify</param>
         /// <param name="vertexStreams">The new vertex stream Mesh or null to remove</param>
         /// <returns>The modified MeshRenderer for fluent method chaining (builder pattern)</returns>
-        public static MeshRenderer WithEnlightenVertexStreams(this MeshRenderer instance, Mesh vertexStreams)
+        public static TMeshRenderer WithEnlightenVertexStreams<TMeshRenderer>(this TMeshRenderer instance, Mesh vertexStreams) where TMeshRenderer : MeshRenderer
         {
             instance.enlightenVertexStream = vertexStreams;
             return instance;
@@ -37,7 +37,7 @@ namespace CustomUtility
         /// <param name="instance">The MeshRenderer instance to modify</param>
         /// <param name="receiveGI">If true, the mesh receives global illumination; if false, it's disabled.</param>
         /// <returns>The modified MeshRenderer for fluent method chaining (builder pattern)</returns>
-        public static MeshRenderer WithReceiveGI(this MeshRenderer instance, ReceiveGI receiveGI)
+        public static TMeshRenderer WithReceiveGI<TMeshRenderer>(this TMeshRenderer instance, ReceiveGI receiveGI) where TMeshRenderer : MeshRenderer
         {
             #if UNITY_EDITOR
             instance.receiveGI = receiveGI;
@@ -52,7 +52,7 @@ namespace CustomUtility
         /// <param name="instance">The MeshRenderer instance to modify</param>
         /// <param name="scaleInLightMap">The new scale value (affects light map detail)</param>
         /// <returns>The modified MeshRenderer for fluent method chaining (builder pattern)</returns>
-        public static MeshRenderer WithScaleInLightMap(this MeshRenderer instance, float scaleInLightMap)
+        public static TMeshRenderer WithScaleInLightMap<TMeshRenderer>(this TMeshRenderer instance, float scaleInLightMap) where TMeshRenderer : MeshRenderer
         {
             #if UNITY_EDITOR
             instance.scaleInLightmap = scaleInLightMap;
@@ -67,7 +67,7 @@ namespace CustomUtility
         /// <param name="instance">The MeshRenderer instance to modify</param>
         /// <param name="stitchLightmapSeams">If true, light map seams are stitched together; if false, they're not.</param>
         /// <returns>The modified MeshRenderer for fluent method chaining (builder pattern)</returns>
-        public static MeshRenderer WithLightmapSeems(this MeshRenderer instance, bool stitchLightmapSeams)
+        public static TMeshRenderer WithLightmapSeems<TMeshRenderer>(this TMeshRenderer instance, bool stitchLightmapSeams) where TMeshRenderer : MeshRenderer
         {
             #if UNITY_EDITOR
             instance.stitchLightmapSeams = stitchLightmapSeams;

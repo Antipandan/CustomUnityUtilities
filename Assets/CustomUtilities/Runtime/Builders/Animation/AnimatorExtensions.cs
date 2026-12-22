@@ -11,7 +11,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="animatePhysics">If true, physics animation is enabled; if false, it's disabled.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithAnimatePhysics(this Animator instance, bool animatePhysics)
+        public static TAnimator WithAnimatePhysics<TAnimator>(this TAnimator instance, bool animatePhysics) where TAnimator : Animator
         {
             instance.animatePhysics = animatePhysics;
             return instance;
@@ -24,7 +24,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="applyRootMotion">If true, root motion is applied; if false, it's disabled.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithApplyRootMotion(this Animator instance, bool applyRootMotion)
+        public static TAnimator WithApplyRootMotion<TAnimator>(this TAnimator instance, bool applyRootMotion) where TAnimator : Animator
         {
             instance.applyRootMotion = applyRootMotion;
             return instance;
@@ -37,7 +37,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="avatar">The new Avatar reference or null to remove</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithAvatar(this Animator instance, Avatar avatar)
+        public static TAnimator WithAvatar<TAnimator>(this TAnimator instance, Avatar avatar) where TAnimator : Animator
         {
             instance.avatar = avatar;
             return instance;
@@ -50,7 +50,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="position">The new body position value (x, y, z coordinates)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithBodyPosition(this Animator instance, Vector3 position)
+        public static TAnimator WithBodyPosition<TAnimator>(this TAnimator instance, Vector3 position) where TAnimator : Animator
         {
             instance.bodyPosition = position;
             return instance;
@@ -63,7 +63,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="rotation">The new body rotation value (quaternion representation)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithBodyRotation(this Animator instance, Quaternion rotation)
+        public static TAnimator WithBodyRotation<TAnimator>(this TAnimator instance, Quaternion rotation) where TAnimator : Animator
         {
             instance.bodyRotation = rotation;
             return instance;
@@ -76,7 +76,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="rotation">The new body rotation value (x, y, z in radians)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithBodyRotation(this Animator instance, Vector3 rotation)
+        public static TAnimator WithBodyRotation<TAnimator>(this TAnimator instance, Vector3 rotation) where TAnimator : Animator
         {
             instance.bodyRotation = Quaternion.Euler(rotation);
             return instance;
@@ -89,7 +89,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="cullingMode">The new culling mode value (None or Layers)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithCullingMode(this Animator instance, AnimatorCullingMode cullingMode)
+        public static TAnimator WithCullingMode<TAnimator>(this TAnimator instance, AnimatorCullingMode cullingMode) where TAnimator : Animator
         {
             instance.cullingMode = cullingMode;
             return instance;
@@ -102,7 +102,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="feetPivotActive">If true, feet pivot is enabled; if false, it's disabled.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithFeetPivotActive(this Animator instance, float feetPivotActive)
+        public static TAnimator WithFeetPivotActive<TAnimator>(this TAnimator instance, float feetPivotActive) where TAnimator : Animator
         {
             instance.feetPivotActive = feetPivotActive;
             return instance;
@@ -115,7 +115,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="keepAnimatorStateOnDisable">If true, state is preserved; if false, it's reset.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithKeepAnimatorStateOnDisable(this Animator instance, bool keepAnimatorStateOnDisable)
+        public static TAnimator WithKeepAnimatorStateOnDisable<TAnimator>(this TAnimator instance, bool keepAnimatorStateOnDisable) where TAnimator : Animator
         {
             instance.keepAnimatorStateOnDisable = keepAnimatorStateOnDisable;
             return instance;
@@ -128,7 +128,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="layerAffectMassCenter">If true, layers affect mass center; if false, they don't.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithLayerAffectMassCenter(this Animator instance, bool layerAffectMassCenter)
+        public static TAnimator WithLayerAffectMassCenter<TAnimator>(this TAnimator instance, bool layerAffectMassCenter) where TAnimator : Animator
         {
             instance.layersAffectMassCenter = layerAffectMassCenter;
             return instance;
@@ -141,7 +141,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="playbackTime">The new playback time value (seconds)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithPlaybackTime(this Animator instance, float playbackTime)
+        public static TAnimator WithPlaybackTime<TAnimator>(this TAnimator instance, float playbackTime) where TAnimator : Animator
         {
             instance.playbackTime = playbackTime;
             return instance;
@@ -154,7 +154,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="recordedTime">The new recorder start time value (seconds)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRecorderStartTime(this Animator instance, float recordedTime)
+        public static TAnimator WithRecorderStartTime<TAnimator>(this TAnimator instance, float recordedTime) where TAnimator : Animator
         {
             instance.recorderStartTime = recordedTime;
             return instance;
@@ -167,7 +167,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="recorderStopTime">The new recorder stop time value (seconds)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRecorderStopTime(this Animator instance, float recorderStopTime)
+        public static TAnimator WithRecorderStopTime<TAnimator>(this TAnimator instance, float recorderStopTime) where TAnimator :  Animator
         {
             instance.recorderStopTime = recorderStopTime;
             return instance;
@@ -180,7 +180,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="rootPosition">The new root position value (x, y, z coordinates)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRootPosition(this Animator instance, Vector3 rootPosition)
+        public static TAnimator WithRootPosition<TAnimator>(this TAnimator instance, Vector3 rootPosition) where TAnimator :  Animator
         {
             instance.rootPosition = rootPosition;
             return instance;
@@ -193,7 +193,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="rootRotation">The new root rotation value (quaternion representation)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRootRotation(this Animator instance, Quaternion rootRotation)
+        public static TAnimator WithRootRotation<TAnimator>(this TAnimator instance, Quaternion rootRotation) where TAnimator : Animator
         {
             instance.rootRotation = rootRotation;
             return instance;
@@ -206,7 +206,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="rootRotation">The new root rotation value (x, y, z in radians)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRootRotation(this Animator instance, Vector3 rootRotation)
+        public static TAnimator WithRootRotation<TAnimator>(this TAnimator instance, Vector3 rootRotation) where TAnimator : Animator
         {
             instance.rootRotation = Quaternion.Euler(rootRotation);
             return instance;
@@ -219,7 +219,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="runtimeAnimatorController">The new RuntimeAnimatorController reference or null to remove</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithRuntimeAnimatorController(this Animator instance, RuntimeAnimatorController runtimeAnimatorController)
+        public static TAnimator WithRuntimeAnimatorController<TAnimator>(this TAnimator instance, RuntimeAnimatorController runtimeAnimatorController) where TAnimator : Animator
         {
             instance.runtimeAnimatorController = runtimeAnimatorController;
             return instance;
@@ -232,7 +232,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="speed">The new speed value (1 = normal, 0 = paused)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithSpeed(this Animator instance, float speed)
+        public static TAnimator WithSpeed<TAnimator>(this TAnimator instance, float speed) where TAnimator : Animator
         {
             instance.speed = speed;
             return instance;
@@ -245,7 +245,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="stabilizeFeet">If true, feet stabilization is enabled; if false, it's disabled.</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithStabilizeFeet(this Animator instance, bool stabilizeFeet)
+        public static TAnimator WithStabilizeFeet<TAnimator>(this TAnimator instance, bool stabilizeFeet) where TAnimator : Animator
         {
             instance.stabilizeFeet = stabilizeFeet;
             return instance;
@@ -258,7 +258,7 @@ namespace CustomUtility
         /// <param name="instance">The Animator instance to modify</param>
         /// <param name="updateMode">The new update mode value (Automatic or Onecore)</param>
         /// <returns>The modified Animator for fluent method chaining (builder pattern)</returns>
-        public static Animator WithUpdateMode(this Animator instance, AnimatorUpdateMode updateMode)
+        public static TAnimator WithUpdateMode<TAnimator>(this TAnimator instance, AnimatorUpdateMode updateMode) where TAnimator : Animator
         {
             instance.updateMode = updateMode;
             return instance;
