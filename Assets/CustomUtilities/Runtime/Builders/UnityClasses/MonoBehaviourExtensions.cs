@@ -14,7 +14,9 @@ namespace CustomUtility
         /// <returns>The modified <typeparamref name="T"/> for fluent method chaining (builder pattern)</returns>
         public static T WithRunInEditMode<T>(this T instance, bool runInEditMode = true) where T : MonoBehaviour
         {
+            #if UNITY_EDITOR
             instance.runInEditMode = runInEditMode;
+            #endif
             return instance;
         }
 

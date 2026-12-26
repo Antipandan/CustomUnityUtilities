@@ -72,19 +72,6 @@ namespace CustomUtility
         }
 
         /// <summary>
-        /// Sets the gamepad speaker output type for an AudioSource instance using GamepadSpeakerOutputType enum via <see cref="AudioSource.gamepadSpeakerOutputType" />.
-        /// Allows you to configure sound output for gamepads programmatically, which is useful for controller-specific audio routing.
-        /// </summary>
-        /// <param name="source">The AudioSource instance to modify</param>
-        /// <param name="gamepadSpeakerOutput">The new speaker output mode (left, right, center, all)</param>
-        /// <returns>The modified AudioSource for fluent method chaining (builder pattern)</returns>
-        public static AudioSource WithGamepadSpeakerOutput(this AudioSource source, GamepadSpeakerOutputType gamepadSpeakerOutput)
-        {
-            source.gamepadSpeakerOutputType = gamepadSpeakerOutput;
-            return source;
-        }
-
-        /// <summary>
         /// Ignores listener pause behavior for an AudioSource instance using boolean values via <see cref="AudioSource.ignoreListenerPause" />.
         /// Allows you to control whether audio pauses with the player listener programmatically, which is useful for background music.
         /// </summary>

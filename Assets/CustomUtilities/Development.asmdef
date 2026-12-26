@@ -1,7 +1,10 @@
 {
     "name": "Development",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "GUID:0a86649ecf9eef6ef918105a30b3de90",
+        "GUID:1cf8cd94b0872e908a7a8b87c29816cf"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

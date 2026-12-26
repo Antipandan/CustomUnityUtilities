@@ -17,19 +17,34 @@ namespace CustomUtility.CopyComponent
             source.CopyScale(target);
         }
 
-        private static void CopyPosition(this Transform source, Transform target)
+        /// <summary>
+        /// Copy position of Transform into another Transform
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
+        public static void CopyPosition(this Transform source, Transform target)
         {
-            source.position = target.position;
+            target.position = source.position;
         }
 
-        private static void CopyRotation(this Transform source, Transform target)
+        /// <summary>
+        /// Copy Rotation of one Transform into another Transform
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
+        public static void CopyRotation(this Transform source, Transform target)
         {
-            source.rotation = target.rotation;
+            target.rotation = source.rotation;
         }
 
-        private static void CopyScale(this Transform source, Transform target)
+        /// <summary>
+        /// Copy Scale of one Transform into another Transform
+        /// </summary>
+        /// <param name="source">Component to copy from</param>
+        /// <param name="target">Component to paste values to</param>
+        public static void CopyScale(this Transform source, Transform target)
         {
-            source.localScale = target.localScale;
+            target.localScale = source.localScale;
         }
     }
 }

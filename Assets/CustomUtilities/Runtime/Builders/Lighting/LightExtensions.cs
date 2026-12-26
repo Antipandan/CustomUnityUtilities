@@ -209,7 +209,9 @@ namespace CustomUtility
         /// <returns>The modified Light for fluent method chaining (builder pattern)</returns>
         public static Light WithLightmapBakeType(this Light instance, LightmapBakeType bakeType)
         {
+            #if UNITY_EDITOR
             instance.lightmapBakeType = bakeType;
+            #endif
             return instance;
         }
 
@@ -300,7 +302,9 @@ namespace CustomUtility
         /// <returns>The modified Light for fluent method chaining (builder pattern)</returns>
         public static Light WithShadowAngle(this Light instance, float angle)
         {
+            #if UNITY_EDITOR
             instance.shadowAngle = angle;
+            #endif
             return instance;
         }
 
@@ -415,9 +419,11 @@ namespace CustomUtility
         /// <param name="instance">The Light instance to modify</param>
         /// <param name="shadowRadius">The new radius value (meters)</param>
         /// <returns>The modified Light for fluent method chaining (builder pattern)</returns>
-        public static Light WithShapeRadius(this Light instance, float shadowRadius)
+        public static Light WithShadowRadius(this Light instance, float shadowRadius)
         {
-            instance.shadowRadius = shadowRadius;
+            #if UNITY_EDITOR
+            instance.shadowRadius = shadowRadius;     
+            #endif
             return instance;
         }
 

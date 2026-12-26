@@ -222,7 +222,6 @@ namespace CustomUtility
                 audioSource.spread = target.spread;
                 audioSource.minDistance = target.minDistance;
                 audioSource.maxDistance = target.maxDistance;
-                audioSource.gamepadSpeakerOutputType = target.gamepadSpeakerOutputType;
             }
 
             static void CopySoundPlayerComponent(SoundPlayer sourcePlayer, SoundPlayer targetPlayer)

@@ -189,6 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8645c60838a54dac88dbe4e3336203c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Development::CustomUtilities.Testing
+  objectToTest: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,7 +511,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 188
+  Priority: 127
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -1271,6 +1272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8645c60838a54dac88dbe4e3336203c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Development::CustomUtilities.Testing
+  objectToTest: {fileID: 0}
 --- !u!4 &1827739736
 Transform:
   m_ObjectHideFlags: 0
