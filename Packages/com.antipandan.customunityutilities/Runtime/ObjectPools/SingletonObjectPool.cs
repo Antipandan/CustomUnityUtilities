@@ -19,6 +19,7 @@ namespace CustomUtility
         [Tooltip("Extra callback for when an object is destroyed")]
         [SerializeField] protected UnityEvent<T> OnDestroyedPoolItem = new UnityEvent<T>();
         protected ObjectPool<T> poolableObjects = null;
+        protected bool hasBeenAcessed = false;
         
         /// <summary>
         /// Gets the internal ObjectPool instance, creating it if null with initial capacity.
@@ -29,6 +30,7 @@ namespace CustomUtility
             get
             {
                 if (poolableObjects == null) Reallocate(initialCapacity);
+                hasBeenAcessed = true;
                 return poolableObjects;
             }
         }
@@ -36,7 +38,8 @@ namespace CustomUtility
         protected override void Awake()
         {
             base.Awake();
-            InitializePool();
+            Debug.Log($"initalize pool");
+            if (!hasBeenAcessed) InitializePool();
         }
 
         protected virtual void OnValidate()
@@ -51,7 +54,7 @@ namespace CustomUtility
         private void InitializePool()
         {
             Reallocate(initialCapacity);
-            WarmupPool(initialCapacity);
+            // WarmupPool(initialCapacity);
         }
 
         /// <summary>
