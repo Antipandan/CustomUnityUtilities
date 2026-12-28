@@ -17,21 +17,30 @@ namespace CustomUtility
         /// Custom initialization hook that calls CheckReferences().
         /// Override this method in subclasses for custom setup logic after Unity initializes the component.
         /// </summary>
-        protected virtual void Awake() { }
+        protected virtual void Awake() 
+        {
+            CheckReferences();
+        }
 
         /// <summary>
         /// Called when the component is enabled or re-enabled by Unity.
         /// Calls SubscribeEvents() to set up event management during activation.
         /// Override this method in subclasses for custom initialization during enable phase.
         /// </summary>
-        protected virtual void OnEnable() { }
+        protected virtual void OnEnable()
+        {
+            SubscribeEvents();
+        }
 
         /// <summary>
         /// Called when the component is disabled or will be destroyed by Unity.
         /// Calls UnsubscribeEvents() to clean up event management during disable phase.
         /// Override this method in subclasses for custom cleanup logic during disable phase.
         /// </summary>
-        protected virtual void OnDisable() { }
+        protected virtual void OnDisable()
+        {
+            UnsubscribeEvents();
+        }
 
         /// <summary>
         /// Custom hook for validating object references during initialization.
@@ -44,7 +53,10 @@ namespace CustomUtility
         /// Implemented by default before OnDisable to clean up subscriptions.
         /// Override this method in subclasses to subscribe to specific events.
         /// </summary>
-        protected virtual void SubscribeEvents() { }
+        protected virtual void SubscribeEvents()
+        {
+            UnsubscribeEvents();
+        }
 
         /// <summary>
         /// Unsubscribes from events and cleans up event management logic.
